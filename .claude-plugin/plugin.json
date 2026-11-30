@@ -1,6 +1,6 @@
 {
   "name": "liamwh-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Agent skills for coding agents, published by liamwh.",
   "author": {
     "name": "Liam Woodleigh-Hardinge",
@@ -10,5 +10,5 @@
   "repository": "https://github.com/liamwh/skills",
   "license": "MIT",
   "keywords": ["skills", "architecture", "security", "infrastructure"],
-  "skills": ["./skills/zero-privilege-architecture"]
+  "skills": ["./skills/rust-feature-implementation", "./skills/zero-privilege-architecture"]
 }

@@ -6,6 +6,7 @@ Agent skills for coding agents, written for my own use and published for anyone 
 
 | Skill | Invoked by | Use it for |
 | --- | --- | --- |
+| [`rust-feature-implementation`](skills/rust-feature-implementation/SKILL.md) | Model or user | Implementing a Rust feature end to end by following the repository's own mature features: keeping their conventions, leaving their defects behind, and wiring the new feature into every boundary it needs. |
 | [`zero-privilege-architecture`](skills/zero-privilege-architecture/SKILL.md) | Model or user | Designing or reviewing production infrastructure so that no person or agent needs standing privileged access: deployment pipelines, runtime immutability, operational automation, break-glass access. |
 
 ## Install

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Rust Feature Implementation"
+  short_description: "End-to-end features from the repo's own patterns"

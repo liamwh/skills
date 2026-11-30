@@ -5,7 +5,7 @@
 // Frontmatter is parsed with `yaml`, the parser the `skills` CLI uses, so a
 // skill that installer would skip fails here first.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { parseDocument } from "yaml";
@@ -29,6 +29,15 @@ function yaml(file, text) {
     return undefined;
   }
   return data;
+}
+
+// Lists the Markdown files in a directory, at any depth.
+function markdownFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return markdownFiles(path);
+    return entry.name.endsWith(".md") ? [path] : [];
+  });
 }
 
 const MANIFEST = ".claude-plugin/plugin.json";
@@ -91,6 +100,17 @@ for (const name of skillNames) {
             ? "`policy.allow_implicit_invocation` must be false, to match `disable-model-invocation: true`"
             : "`policy.allow_implicit_invocation: false` needs `disable-model-invocation: true` in the frontmatter, or remove it",
         );
+      }
+    }
+  }
+
+  // Relative links inside the skill resolve, so a disclosed reference is never missing.
+  for (const md of markdownFiles(join(root, dir))) {
+    for (const [, target] of readFileSync(md, "utf8").matchAll(/\]\(([^)\s]+)/g)) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) continue;
+      const path = decodeURIComponent(target.split("#")[0]);
+      if (!existsSync(join(dirname(md), path))) {
+        fail(relative(root, md), `broken link to ${path}`);
       }
     }
   }
