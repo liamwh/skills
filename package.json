@@ -1,0 +1,16 @@
+{
+  "name": "liamwh-skills",
+  "private": true,
+  "description": "Agent skills for coding agents, published by liamwh.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liamwh/skills"
+  },
+  "license": "MIT",
+  "scripts": {
+    "check": "bun scripts/check-skills.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

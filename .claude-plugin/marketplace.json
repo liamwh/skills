@@ -1,0 +1,17 @@
+{
+  "name": "liamwh",
+  "owner": {
+    "name": "Liam Woodleigh-Hardinge",
+    "url": "https://github.com/liamwh"
+  },
+  "description": "Agent skills from Liam Woodleigh-Hardinge, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "liamwh-skills",
+      "source": "./",
+      "description": "Agent skills for coding agents, published by liamwh.",
+      "category": "engineering",
+      "tags": ["skills", "architecture", "security", "infrastructure"]
+    }
+  ]
+}
