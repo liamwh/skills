@@ -14,7 +14,7 @@ def validate(a):
         if not isinstance(s.get('title'),str) or not isinstance(s.get('findings'),list): raise ValueError('Invalid section')
         for f in s['findings']:
             if not isinstance(f.get('text'),str) or f.get('confidence') not in ('verified','reported','inferred','unknown') or not isinstance(f.get('evidence'),list) or not all(isinstance(e,str) for e in f['evidence']): raise ValueError('Invalid finding')
-def render(s,a,previous=None):
+def render(s,a,previous=None,template=None):
     validate(a)
     if s.get('schema_version')!=2: raise ValueError('Invalid snapshot version')
     if previous and (previous.get('repository') or {}).get('nameWithOwner')!= (s.get('repository') or {}).get('nameWithOwner'): raise ValueError('Different repositories')
@@ -50,7 +50,16 @@ def render(s,a,previous=None):
             h.append('<p>'+esc(msg)+'</p>'); m.append(msg)
     heading('Coverage and collection errors'); h.append('<pre>'+esc(display({'states':s.get('run_state_coverage'),'errors':s.get('errors')}))+'</pre>'); m.append('```json\n'+json.dumps({'states':s.get('run_state_coverage'),'errors':s.get('errors')},indent=2)+'\n```')
     h.append('<details><summary>Full collected evidence</summary><pre>'+esc(json.dumps(s,indent=2,ensure_ascii=False))+'</pre></details>')
-    return TEMPLATE.replace('<!--BODY-->','\n'.join(h)), '\n'.join(m)+'\n'
+    template = Path(template) if template is not None else Path(__file__).resolve().parents[1] / 'templates' / 'index.html'
+    if template.exists():
+        source = template.read_text(encoding='utf-8')
+        marker = '__REPO_STATUS_DATA__'
+        if source.count(marker) != 1: raise ValueError('Invalid dashboard template marker')
+        payload = json.dumps({'snapshot':s,'analysis':a,'previous':previous}, ensure_ascii=True).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
+        return source.replace(marker,payload), '\n'.join(m)+'\n'
+    import warnings
+    warnings.warn('Svelte dashboard not built; using v2 fallback. See frontend build instructions.')
+    return TEMPLATE.replace('<!--BODY-->','\n'.join(h)), '\n'.join(m)+'\n' 
 TEMPLATE='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repository status</title><style>:root{color-scheme:light dark;font:15px system-ui}body{max-width:1440px;margin:auto;padding:24px}h1{font-size:28px}h2{margin-top:32px;font-size:20px}article{border:1px solid #8885;border-radius:8px;padding:12px;margin:8px 0}article p{margin:6px 0}small{font-weight:bold;text-transform:uppercase}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid #8885;overflow-wrap:anywhere}th button{font:inherit;font-weight:bold;border:0;background:none;color:inherit;cursor:pointer}input{padding:10px;width:min(95%,420px)}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}summary{cursor:pointer}@media print{input{display:none}body{padding:0}table{font-size:10px}}</style><body><label>Filter tables <input id="filter" type="search"></label><!--BODY--><script>document.querySelector('#filter').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))});document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{let t=b.closest('table'),i=b.closest('th').cellIndex,d=b.dataset.dir==='1'?-1:1;b.dataset.dir=d;Array.from(t.tBodies[0].rows).sort((a,c)=>d*a.cells[i].textContent.localeCompare(c.cells[i].textContent,undefined,{numeric:true})).forEach(r=>t.tBodies[0].append(r))}));</script></body></html>'''
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--snapshot',required=True); p.add_argument('--analysis',required=True); p.add_argument('--previous'); p.add_argument('--out',required=True); x=p.parse_args(); load=lambda f:json.loads(Path(f).read_text()); h,m=render(load(x.snapshot),load(x.analysis),load(x.previous) if x.previous else None); out=Path(x.out); out.mkdir(parents=True,exist_ok=True); (out/'report.html').write_text(h); (out/'report.md').write_text(m)
