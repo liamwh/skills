@@ -26,7 +26,9 @@ test('only https links without credentials are followed', () => {
   expect(safeHref('javascript:alert(1)')).toBeNull();
   expect(safeHref('data:text/html,x')).toBeNull();
   expect(safeHref('http://example.com')).toBeNull();
-  expect(safeHref(`https://user:${'pw'}@example.com`)).toBeNull();
+  const login = new URL('https://example.com');
+  [login.username, login.password] = ['someone', 'pw'];
+  expect(safeHref(login.href)).toBeNull();
   expect(safeHref('https://example.com/x')).toBe('https://example.com/x');
 });
 
