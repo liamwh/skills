@@ -1,0 +1,27 @@
+{
+ "schema_version": 3,
+ "summary": {
+  "headline": "Most of GitHub could not be read, so nothing here shows that the repository is healthy."
+ },
+ "agents": [],
+ "attention": [],
+ "pull_requests": [
+  {
+   "number": 12,
+   "readiness": "unknown",
+   "readiness_reason": "Collect again",
+   "required_ci": "unknown",
+   "review": "unknown",
+   "depends_on": [],
+   "integration_risk": "unknown",
+   "release": "included",
+   "next_action": "Collect again",
+   "confidence": "unknown",
+   "evidence": []
+  }
+ ],
+ "worktrees": [],
+ "limitations": [
+  "CI, releases and runners were unavailable."
+ ]
+}

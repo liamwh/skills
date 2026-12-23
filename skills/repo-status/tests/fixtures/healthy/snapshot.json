@@ -1,0 +1,441 @@
+{
+ "schema_version": 3,
+ "timestamp": "2026-12-23T09:30:00+00:00",
+ "hostname": "build-host",
+ "repository": {
+  "name_with_owner": "acme/ledger-platform",
+  "url": "https://github.com/acme/ledger-platform",
+  "default_branch": "main"
+ },
+ "default_sha": "b28b7af69320201d1cf206ebf28373980add1451",
+ "worktrees": [
+  {
+   "path": "/work/ledger",
+   "name": "ledger",
+   "head": "c8e51043f21e4a2a30cb21e3fe3fa809586da90b",
+   "branch": "refs/heads/main",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 1
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/work/ledger-settlement",
+   "name": "ledger-settlement",
+   "head": "e6d6c1f51817a471e870be268eb7163e1fa8db34",
+   "branch": "refs/heads/feat/idempotent-settlement",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 1
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  }
+ ],
+ "branches": [],
+ "remote_heads": {
+  "main": "b28b7af69320201d1cf206ebf28373980add1451"
+ },
+ "local_tags": [
+  {
+   "name": "v2.3.0",
+   "commit": "a712458d3bb7036bd47cc6191080ee01f0392fb5"
+  }
+ ],
+ "remote_tags": [
+  {
+   "name": "v2.3.0",
+   "commit": "a712458d3bb7036bd47cc6191080ee01f0392fb5"
+  }
+ ],
+ "pull_requests": [
+  {
+   "number": 41,
+   "title": "Post settlement entries idempotently",
+   "url": "https://github.com/acme/ledger-platform/pull/41",
+   "author": "lwh",
+   "branch": "feat/idempotent-settlement",
+   "base": "main",
+   "head_sha": "662312689fbbf021d64cb1f8bd2dca223f85110a",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T08:49:00+00:00",
+   "additions": 161,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr41/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "662312689fbbf021d64cb1f8bd2dca223f85110a",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 42,
+   "title": "Show reconciliation age on the ledger page",
+   "url": "https://github.com/acme/ledger-platform/pull/42",
+   "author": "lwh",
+   "branch": "feat/reconciliation-age",
+   "base": "main",
+   "head_sha": "43ac31bda0aeaa770b51ec54a05b2b8391f6562d",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T08:48:00+00:00",
+   "additions": 162,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr42/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "43ac31bda0aeaa770b51ec54a05b2b8391f6562d",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  }
+ ],
+ "active_runs": [
+  {
+   "id": 100,
+   "name": "CI",
+   "status": "in_progress",
+   "conclusion": null,
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "b28b7af69320201d1cf206ebf28373980add1451",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/100",
+   "created_at": "2026-12-23T09:20:00+00:00",
+   "started_at": "2026-12-23T09:21:00+00:00",
+   "updated_at": "2026-12-23T09:29:00+00:00",
+   "pr_numbers": [],
+   "jobs": [
+    {
+     "id": 1,
+     "name": "verify",
+     "status": "in_progress",
+     "conclusion": null,
+     "created_at": "2026-12-23T09:05:00+00:00",
+     "started_at": "2026-12-23T09:21:00+00:00",
+     "completed_at": null,
+     "runner_name": "atlas",
+     "runner_group": "Default",
+     "labels": [
+      "self-hosted",
+      "linux"
+     ],
+     "url": "https://github.com/acme/ledger-platform/actions/runs/1",
+     "step": null
+    }
+   ]
+  }
+ ],
+ "recent_runs": [
+  {
+   "id": 9000,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "b153cfa3903ff3bced87b4fe58cbf765940304a0",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9000",
+   "created_at": "2026-12-22T23:30:00+00:00",
+   "started_at": "2026-12-22T23:31:00+00:00",
+   "updated_at": "2026-12-22T23:49:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9001,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "48fbe8668b6392d4efcd1db96a9ae15d96b469b2",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9001",
+   "created_at": "2026-12-22T22:30:00+00:00",
+   "started_at": "2026-12-22T22:31:00+00:00",
+   "updated_at": "2026-12-22T22:52:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9002,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "3fdb7e62ba95f58cc6e20dfe6f0759d0d1c2cdc2",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9002",
+   "created_at": "2026-12-22T21:30:00+00:00",
+   "started_at": "2026-12-22T21:31:00+00:00",
+   "updated_at": "2026-12-22T21:50:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9003,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "4df6380543a8d7a10edddaa52d869010b1ca21d7",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9003",
+   "created_at": "2026-12-22T20:30:00+00:00",
+   "started_at": "2026-12-22T20:31:00+00:00",
+   "updated_at": "2026-12-22T20:55:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9004,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "68898820eebe6dea3e653609c39c7f15e1ea9f43",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9004",
+   "created_at": "2026-12-22T19:30:00+00:00",
+   "started_at": "2026-12-22T19:31:00+00:00",
+   "updated_at": "2026-12-22T19:51:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  }
+ ],
+ "runners": [
+  {
+   "name": "atlas",
+   "os": "Linux",
+   "status": "online",
+   "busy": true,
+   "labels": [
+    "self-hosted",
+    "linux"
+   ]
+  },
+  {
+   "name": "boreas",
+   "os": "Linux",
+   "status": "online",
+   "busy": false,
+   "labels": [
+    "self-hosted",
+    "linux"
+   ]
+  }
+ ],
+ "releases": [
+  {
+   "tag_name": "v2.3.0",
+   "published_at": "2026-12-20T09:30:00+00:00",
+   "draft": false,
+   "prerelease": false,
+   "url": "https://github.com/acme/ledger-platform/releases/tag/v2.3.0"
+  }
+ ],
+ "deployments": [],
+ "processes": [],
+ "coordination_agents": null,
+ "coverage": [
+  {
+   "source": "repository",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "worktrees",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "branches",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "remote_heads",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "tags",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "pull_requests",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "pr_details",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "branch_protection",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "review_threads",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "active_runs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "jobs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "recent_runs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "runners",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "releases",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "deployments",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "processes",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "coordination",
+   "state": "not_configured",
+   "detail": "hcom is not installed"
+  }
+ ],
+ "errors": []
+}

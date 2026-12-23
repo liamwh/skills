@@ -1,0 +1,1752 @@
+{
+ "schema_version": 3,
+ "timestamp": "2026-12-23T06:30:00+00:00",
+ "hostname": "build-host",
+ "repository": {
+  "name_with_owner": "acme/ledger-platform",
+  "url": "https://github.com/acme/ledger-platform",
+  "default_branch": "main"
+ },
+ "default_sha": "11a6ca1153547ecf499a7672dc184271884d6906",
+ "worktrees": [
+  {
+   "path": "/work/ledger",
+   "name": "ledger",
+   "head": "c8e51043f21e4a2a30cb21e3fe3fa809586da90b",
+   "branch": "refs/heads/main",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 1
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-1/checkout",
+   "name": "slot-1/checkout",
+   "head": "6bb5d6b77da9505fe2e34cd04c99ff3435a5c8f2",
+   "branch": "refs/heads/agent/kestrel/task-00-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T09:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 0
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-2/checkout",
+   "name": "slot-2/checkout",
+   "head": "b9d950387daf69e4ffde2ecca8e26d2a5a2d2375",
+   "branch": "refs/heads/agent/marten/task-01-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": true,
+   "changes": {
+    "staged": 0,
+    "unstaged": 3,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T02:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 1
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-3/checkout",
+   "name": "slot-3/checkout",
+   "head": "33a7f0332017d569b679374e1fb01926e40f5335",
+   "branch": "refs/heads/agent/osprey/task-02-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-22T19:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 2
+   },
+   "vs_remote": {
+    "ahead": 2,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-4/checkout",
+   "name": "slot-4/checkout",
+   "head": "beb1859a45e6bd8bc45e7e07641a9f5800b8e68b",
+   "branch": "refs/heads/agent/lynx/task-03-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-22T13:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 3
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-5/checkout",
+   "name": "slot-5/checkout",
+   "head": "30d5f386a0e6596300a62e2e32b7f8f484384759",
+   "branch": "refs/heads/agent/heron/task-04-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-22T06:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 4
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-6/checkout",
+   "name": "slot-6/checkout",
+   "head": "3ac9db870355c7586dc59673a259123048560995",
+   "branch": "refs/heads/agent/kestrel/task-05-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-21T23:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 5
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-7/checkout",
+   "name": "slot-7/checkout",
+   "head": "df1ea65f212586b5e09e07eb17461ba13e1ad487",
+   "branch": "refs/heads/agent/marten/task-06-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-21T17:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 6
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-8/checkout",
+   "name": "slot-8/checkout",
+   "head": "77bcae35dc4db85eb999fa755d96add384fe1743",
+   "branch": "refs/heads/agent/osprey/task-07-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": true,
+   "changes": {
+    "staged": 0,
+    "unstaged": 3,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-21T10:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 7
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-9/checkout",
+   "name": "slot-9/checkout",
+   "head": "6fc217b79eaf2a38e227f2fec008b43e4beb4a0a",
+   "branch": "refs/heads/agent/lynx/task-08-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-21T03:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 8
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-10/checkout",
+   "name": "slot-10/checkout",
+   "head": "bf43db1a3e761f980cb6dc0f313cca97b42e6a01",
+   "branch": "refs/heads/agent/heron/task-09-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-20T21:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 9
+   },
+   "vs_remote": {
+    "ahead": 2,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-11/checkout",
+   "name": "slot-11/checkout",
+   "head": "adba7327e8a31a99bab2d5124c7fbdc67ddf7d6f",
+   "branch": "refs/heads/agent/kestrel/task-10-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-20T14:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 10
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-12/checkout",
+   "name": "slot-12/checkout",
+   "head": "e5fc21b82e1b1aa72114fc8cc4dc3a405eb9920e",
+   "branch": "refs/heads/agent/marten/task-11-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-20T07:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 11
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-13/checkout",
+   "name": "slot-13/checkout",
+   "head": "7c536ad5d63e3cc4e6fd78d4e20fa06dfbe3dee3",
+   "branch": "refs/heads/agent/osprey/task-12-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-20T01:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 12
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-14/checkout",
+   "name": "slot-14/checkout",
+   "head": "1f6e055274347b640ffaa0c4d954cd3e41fff0fd",
+   "branch": "refs/heads/agent/lynx/task-13-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": true,
+   "changes": {
+    "staged": 0,
+    "unstaged": 3,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-19T18:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 13
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-15/checkout",
+   "name": "slot-15/checkout",
+   "head": "a8a9de8e8a1458878174504c472ec62ac807dba3",
+   "branch": "refs/heads/agent/heron/task-14-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-19T11:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 14
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-16/checkout",
+   "name": "slot-16/checkout",
+   "head": "e2c2137c098ff7b593580a722e171bf51ab9eb79",
+   "branch": "refs/heads/agent/kestrel/task-15-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-19T05:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 15
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-17/checkout",
+   "name": "slot-17/checkout",
+   "head": "e79f15a53e1ef99b2a87b50d3f882e49e6cde195",
+   "branch": "refs/heads/agent/marten/task-16-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-18T22:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 16
+   },
+   "vs_remote": {
+    "ahead": 2,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-18/checkout",
+   "name": "slot-18/checkout",
+   "head": "e520c428d5c9818399814ff74293e592ae6eeba9",
+   "branch": "refs/heads/agent/osprey/task-17-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-18T15:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 17
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-19/checkout",
+   "name": "slot-19/checkout",
+   "head": "7a294f1c0d3ed504eec8641f9a88f584ed85c47c",
+   "branch": "refs/heads/agent/lynx/task-18-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-18T09:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 18
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-20/checkout",
+   "name": "slot-20/checkout",
+   "head": "06110c1cdcc6f6fd41747929063c50a302d147f6",
+   "branch": "refs/heads/agent/heron/task-19-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": true,
+   "changes": {
+    "staged": 0,
+    "unstaged": 3,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-18T02:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 19
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-21/checkout",
+   "name": "slot-21/checkout",
+   "head": "c565ad5915cab0ef5cd3eabf25d655cb071bf5f2",
+   "branch": "refs/heads/agent/kestrel/task-20-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-17T19:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 20
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-22/checkout",
+   "name": "slot-22/checkout",
+   "head": "68d388988a094e7b662e056847b90339afecd35b",
+   "branch": "refs/heads/agent/marten/task-21-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-17T13:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 21
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-23/checkout",
+   "name": "slot-23/checkout",
+   "head": "ea3be975ae2c3d495db3982c2a16cfe0ce34cb91",
+   "branch": "refs/heads/agent/osprey/task-22-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-17T06:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 22
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-24/checkout",
+   "name": "slot-24/checkout",
+   "head": "4958cd4f7ae508d3edead782f65c0f37fc0b372c",
+   "branch": "refs/heads/agent/lynx/task-23-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-16T23:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 23
+   },
+   "vs_remote": {
+    "ahead": 2,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-25/checkout",
+   "name": "slot-25/checkout",
+   "head": "95f261031d0c52a6d193d76edc629f839b2040f2",
+   "branch": "refs/heads/agent/heron/task-24-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-16T17:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 0,
+    "behind": 24
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-26/checkout",
+   "name": "slot-26/checkout",
+   "head": "ae3da00a4c3f01a99f9b991aaddf54a129ac7c67",
+   "branch": "refs/heads/agent/kestrel/task-25-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": true,
+   "changes": {
+    "staged": 0,
+    "unstaged": 3,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-16T10:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 1,
+    "behind": 25
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-27/checkout",
+   "name": "slot-27/checkout",
+   "head": "20c0e0977f45fa40bbf07424e50ab410c44bd5d9",
+   "branch": "refs/heads/agent/marten/task-26-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-16T03:50:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 26
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-28/checkout",
+   "name": "slot-28/checkout",
+   "head": "6e310ca0878038ec45bc9b97f6d51d0c5663fa02",
+   "branch": "refs/heads/agent/osprey/task-27-with-a-deliberately-long-branch-name-for-truncation",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-15T21:10:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 3,
+    "behind": 27
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/work/detached-bisect",
+   "name": "detached-bisect",
+   "head": "22b13c31a61d2dd2a6100f358663f1dedc88f90a",
+   "branch": null,
+   "detached": true,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "none",
+   "vs_default": null,
+   "vs_remote": null
+  },
+  {
+   "path": "/work/gone",
+   "name": "gone",
+   "head": "181bb5d085c89e6121364ab92790db9c1604eeac",
+   "branch": "refs/heads/old/removed-volume",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": false,
+   "dirty": null,
+   "changes": null,
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": null,
+   "vs_remote": null
+  },
+  {
+   "path": "/work/never-pushed",
+   "name": "never-pushed",
+   "head": "feca51b33053b563bd6c3aa1d806065d079cbce8",
+   "branch": "refs/heads/spike/local-only",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "missing",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 1
+   },
+   "vs_remote": null
+  },
+  {
+   "path": "/work/money",
+   "name": "money",
+   "head": "3386b9c10e6edef880d8bde6fea0acd5ac8caf1c",
+   "branch": "refs/heads/feat/money-type",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 1
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "path": "/work/settle",
+   "name": "settle",
+   "head": "4e1f835be8eb739ea527470fa0f7933ee6a0addf",
+   "branch": "refs/heads/feat/settlement-rounding",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": true,
+   "changes": {
+    "staged": 1,
+    "unstaged": 2,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "present",
+   "vs_default": {
+    "ahead": 2,
+    "behind": 1
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  }
+ ],
+ "branches": [
+  {
+   "name": "spike/abandoned-idea",
+   "sha": "6f728bf5d005d5e37923c17f40c1822b269436f9",
+   "committed_at": "2026-12-17T03:30:00+00:00",
+   "upstream": "origin/spike/abandoned-idea",
+   "remote_sha": "6f728bf5d005d5e37923c17f40c1822b269436f9",
+   "worktree": null,
+   "vs_default": {
+    "ahead": 0,
+    "behind": 12
+   },
+   "vs_remote": {
+    "ahead": 0,
+    "behind": 0
+   }
+  },
+  {
+   "name": "release/2.3",
+   "sha": "bbed08cff027f8231e962064dd50b3cc135d8d19",
+   "committed_at": "2026-12-17T03:30:00+00:00",
+   "upstream": "origin/release/2.3",
+   "remote_sha": null,
+   "worktree": null,
+   "vs_default": {
+    "ahead": 0,
+    "behind": 12
+   },
+   "vs_remote": null
+  }
+ ],
+ "remote_heads": {
+  "main": "b28b7af69320201d1cf206ebf28373980add1451"
+ },
+ "local_tags": [
+  {
+   "name": "v2.3.0",
+   "commit": "a712458d3bb7036bd47cc6191080ee01f0392fb5"
+  }
+ ],
+ "remote_tags": [
+  {
+   "name": "v2.3.0",
+   "commit": "a712458d3bb7036bd47cc6191080ee01f0392fb5"
+  }
+ ],
+ "pull_requests": [
+  {
+   "number": 201,
+   "title": "Introduce a Money type with explicit rounding",
+   "url": "https://github.com/acme/ledger-platform/pull/201",
+   "author": "lwh",
+   "branch": "feat/money-type",
+   "base": "main",
+   "head_sha": "5f0014c8d2460ef2be2d701e8a649c90a42a065f",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:09:00+00:00",
+   "additions": 321,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/money/src/rounding.rs",
+    "crates/money/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "3386b9c10e6edef880d8bde6fea0acd5ac8caf1c",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 202,
+   "title": "Move journal writes behind the Money type",
+   "url": "https://github.com/acme/ledger-platform/pull/202",
+   "author": "lwh",
+   "branch": "feat/journal-money",
+   "base": "main",
+   "head_sha": "8c7b49b0c42d31f960022c5da7e53846082adfe2",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:08:00+00:00",
+   "additions": 322,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/journal/src/write.rs",
+    "crates/money/src/rounding.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "8c7b49b0c42d31f960022c5da7e53846082adfe2",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 203,
+   "title": "Reconcile multi-currency settlement rounding between the journal, the reporting warehouse and the partner statements without restating closed periods",
+   "url": "https://github.com/acme/ledger-platform/pull/203",
+   "author": "lwh",
+   "branch": "feat/settlement-rounding",
+   "base": "main",
+   "head_sha": "4e1f835be8eb739ea527470fa0f7933ee6a0addf",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "blocked",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:07:00+00:00",
+   "additions": 323,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/settlement/src/lib.rs",
+    "crates/money/src/rounding.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "4e1f835be8eb739ea527470fa0f7933ee6a0addf",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 204,
+   "title": "Add partner statement export",
+   "url": "https://github.com/acme/ledger-platform/pull/204",
+   "author": "lwh",
+   "branch": "feat/statement-export",
+   "base": "main",
+   "head_sha": "04d9ef9284ad9776e5492c48ec2e67c58b050d97",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "unstable",
+   "review_decision": "REVIEW_REQUIRED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:06:00+00:00",
+   "additions": 324,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr204/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "in_progress",
+     "conclusion": null,
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": null,
+     "required": true
+    }
+   ],
+   "reviews": [],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 205,
+   "title": "Warehouse backfill for closed periods",
+   "url": "https://github.com/acme/ledger-platform/pull/205",
+   "author": "lwh",
+   "branch": "feat/warehouse-backfill",
+   "base": "main",
+   "head_sha": "22e9b90fb6d9b54be969b8f2d94864bfc957e054",
+   "head_repo": "acme/ledger-platform",
+   "draft": true,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "REVIEW_REQUIRED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:05:00+00:00",
+   "additions": 325,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr205/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 206,
+   "title": "Fix duplicate webhook delivery on retry",
+   "url": "https://github.com/acme/ledger-platform/pull/206",
+   "author": "lwh",
+   "branch": "fix/webhook-duplicates",
+   "base": "main",
+   "head_sha": "43df68e98ffbadd20f6b512a4987b1efa08c843c",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:04:00+00:00",
+   "additions": 326,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr206/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "43df68e98ffbadd20f6b512a4987b1efa08c843c",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 207,
+   "title": "Upgrade the job runner and pin its image",
+   "url": "https://github.com/acme/ledger-platform/pull/207",
+   "author": "lwh",
+   "branch": "chore/runner-image",
+   "base": "main",
+   "head_sha": "856806c73bfd864ab46df6226cc164bf1da8bac5",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "REVIEW_REQUIRED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:03:00+00:00",
+   "additions": 327,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    ".github/workflows/ci.yml"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 208,
+   "title": "Rate-limit statement downloads",
+   "url": "https://github.com/acme/ledger-platform/pull/208",
+   "author": "lwh",
+   "branch": "feat/statement-rate-limit",
+   "base": "main",
+   "head_sha": "9ec0a9c63cc75928871f8e14d52748cd70da1dca",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "unstable",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:02:00+00:00",
+   "additions": 328,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr208/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "queued",
+     "conclusion": null,
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": null,
+     "required": true
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "9ec0a9c63cc75928871f8e14d52748cd70da1dca",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  },
+  {
+   "number": 198,
+   "title": "Remove the legacy float columns",
+   "url": "https://github.com/acme/ledger-platform/pull/198",
+   "author": "lwh",
+   "branch": "chore/drop-floats",
+   "base": "main",
+   "head_sha": "fa0eae5d4f8191796941e84544da5906143903ae",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "review_decision": "APPROVED",
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T06:12:00+00:00",
+   "additions": 318,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": [
+    "crates/pr198/src/lib.rs"
+   ],
+   "checks": [
+    {
+     "name": "ci / verify",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/44d82bc5",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": true
+    },
+    {
+     "name": "ci / browser",
+     "status": "completed",
+     "conclusion": "success",
+     "url": "https://github.com/acme/ledger-platform/runs/587b911b",
+     "started_at": "2026-12-23T09:00:00+00:00",
+     "completed_at": "2026-12-23T09:08:00+00:00",
+     "required": false
+    }
+   ],
+   "reviews": [
+    {
+     "state": "APPROVED",
+     "commit_id": "fa0eae5d4f8191796941e84544da5906143903ae",
+     "submitted_at": "2026-12-23T08:00:00+00:00",
+     "author": "reviewer"
+    }
+   ],
+   "required_checks": [
+    "ci / verify"
+   ],
+   "unresolved_threads": 0
+  }
+ ],
+ "active_runs": [
+  {
+   "id": 700,
+   "name": "CI",
+   "status": "in_progress",
+   "conclusion": null,
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "feat/statement-export",
+   "head_sha": "04d9ef9284ad9776e5492c48ec2e67c58b050d97",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/700",
+   "created_at": "2026-12-23T09:02:00+00:00",
+   "started_at": "2026-12-23T09:03:00+00:00",
+   "updated_at": "2026-12-23T09:29:00+00:00",
+   "pr_numbers": [
+    204
+   ],
+   "jobs": [
+    {
+     "id": 10,
+     "name": "verify",
+     "status": "in_progress",
+     "conclusion": null,
+     "created_at": "2026-12-23T09:03:00+00:00",
+     "started_at": "2026-12-23T09:06:00+00:00",
+     "completed_at": null,
+     "runner_name": "atlas",
+     "runner_group": "Default",
+     "labels": [
+      "self-hosted",
+      "linux"
+     ],
+     "url": "https://github.com/acme/ledger-platform/actions/runs/10",
+     "step": null
+    },
+    {
+     "id": 11,
+     "name": "browser",
+     "status": "completed",
+     "conclusion": "success",
+     "created_at": "2026-12-23T09:03:00+00:00",
+     "started_at": "2026-12-23T09:04:00+00:00",
+     "completed_at": "2026-12-23T09:18:00+00:00",
+     "runner_name": "boreas",
+     "runner_group": "Default",
+     "labels": [
+      "self-hosted",
+      "linux"
+     ],
+     "url": "https://github.com/acme/ledger-platform/actions/runs/11",
+     "step": null
+    }
+   ]
+  }
+ ],
+ "recent_runs": [
+  {
+   "id": 9000,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "b153cfa3903ff3bced87b4fe58cbf765940304a0",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9000",
+   "created_at": "2026-12-22T23:30:00+00:00",
+   "started_at": "2026-12-22T23:31:00+00:00",
+   "updated_at": "2026-12-22T23:49:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9001,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "48fbe8668b6392d4efcd1db96a9ae15d96b469b2",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9001",
+   "created_at": "2026-12-22T22:30:00+00:00",
+   "started_at": "2026-12-22T22:31:00+00:00",
+   "updated_at": "2026-12-22T22:52:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9002,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "3fdb7e62ba95f58cc6e20dfe6f0759d0d1c2cdc2",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9002",
+   "created_at": "2026-12-22T21:30:00+00:00",
+   "started_at": "2026-12-22T21:31:00+00:00",
+   "updated_at": "2026-12-22T21:50:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9003,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "4df6380543a8d7a10edddaa52d869010b1ca21d7",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9003",
+   "created_at": "2026-12-22T20:30:00+00:00",
+   "started_at": "2026-12-22T20:31:00+00:00",
+   "updated_at": "2026-12-22T20:55:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 9004,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "main",
+   "head_sha": "68898820eebe6dea3e653609c39c7f15e1ea9f43",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/9004",
+   "created_at": "2026-12-22T19:30:00+00:00",
+   "started_at": "2026-12-22T19:31:00+00:00",
+   "updated_at": "2026-12-22T19:51:00+00:00",
+   "pr_numbers": [],
+   "jobs": null
+  },
+  {
+   "id": 699,
+   "name": "CI",
+   "status": "completed",
+   "conclusion": "failure",
+   "event": "pull_request",
+   "attempt": 1,
+   "workflow_id": 1,
+   "head_branch": "feat/settlement-rounding",
+   "head_sha": "4e1f835be8eb739ea527470fa0f7933ee6a0addf",
+   "url": "https://github.com/acme/ledger-platform/actions/runs/699",
+   "created_at": "2026-12-23T07:20:00+00:00",
+   "started_at": "2026-12-23T07:21:00+00:00",
+   "updated_at": "2026-12-23T07:50:00+00:00",
+   "pr_numbers": [
+    203
+   ],
+   "jobs": [
+    {
+     "id": 9,
+     "name": "verify",
+     "status": "completed",
+     "conclusion": "failure",
+     "created_at": "2026-12-23T09:05:00+00:00",
+     "started_at": "2026-12-23T09:08:00+00:00",
+     "completed_at": "2026-12-23T09:20:00+00:00",
+     "runner_name": "atlas",
+     "runner_group": "Default",
+     "labels": [
+      "self-hosted",
+      "linux"
+     ],
+     "url": "https://github.com/acme/ledger-platform/actions/runs/9",
+     "step": "Property tests"
+    }
+   ]
+  }
+ ],
+ "runners": [
+  {
+   "name": "atlas",
+   "os": "Linux",
+   "status": "online",
+   "busy": true,
+   "labels": [
+    "self-hosted",
+    "linux"
+   ]
+  },
+  {
+   "name": "boreas",
+   "os": "Linux",
+   "status": "online",
+   "busy": true,
+   "labels": [
+    "self-hosted",
+    "linux"
+   ]
+  },
+  {
+   "name": "ceres",
+   "os": "Linux",
+   "status": "offline",
+   "busy": false,
+   "labels": [
+    "self-hosted",
+    "linux"
+   ]
+  }
+ ],
+ "releases": [
+  {
+   "tag_name": "v2.3.0",
+   "published_at": "2026-12-20T09:30:00+00:00",
+   "draft": false,
+   "prerelease": false,
+   "url": "https://github.com/acme/ledger-platform/releases/tag/v2.3.0"
+  }
+ ],
+ "deployments": [
+  {
+   "id": 1,
+   "sha": "a712458d3bb7036bd47cc6191080ee01f0392fb5",
+   "ref": "v2.3.0",
+   "environment": "production",
+   "created_at": "2026-12-21T07:30:00+00:00",
+   "state": "success",
+   "url": null
+  }
+ ],
+ "processes": [
+  {
+   "pid": 4101,
+   "command": "omp",
+   "worktree": "/work/settle"
+  },
+  {
+   "pid": 4202,
+   "command": "claude",
+   "worktree": "/volumes/fast/agent-slots/slot-21/checkout"
+  }
+ ],
+ "coordination_agents": null,
+ "coverage": [
+  {
+   "source": "repository",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "worktrees",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "branches",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "remote_heads",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "tags",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "pull_requests",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "pr_details",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "branch_protection",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "review_threads",
+   "state": "partial",
+   "detail": "a pull request has more than 100 review threads"
+  },
+  {
+   "source": "active_runs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "jobs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "recent_runs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "runners",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "releases",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "deployments",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "processes",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "coordination",
+   "state": "complete",
+   "detail": "hcom agents working inside this repository"
+  }
+ ],
+ "errors": []
+}

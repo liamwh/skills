@@ -1,0 +1,1428 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "type": "number",
+   "const": 3
+  },
+  "timestamp": {
+   "type": "string"
+  },
+  "hostname": {
+   "type": "string"
+  },
+  "repository": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "name_with_owner": {
+       "type": "string"
+      },
+      "url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "default_branch": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "name_with_owner",
+      "url",
+      "default_branch"
+     ]
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "default_sha": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "worktrees": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "head": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "branch": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "detached": {
+        "type": "boolean"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "prunable": {
+        "type": "boolean"
+       },
+       "available": {
+        "type": "boolean"
+       },
+       "dirty": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "changes": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "staged": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           },
+           "unstaged": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           },
+           "untracked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           }
+          },
+          "required": [
+           "staged",
+           "unstaged",
+           "untracked"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "last_commit_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "last_commit_subject": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "remote_branch": {
+        "type": "string",
+        "enum": [
+         "present",
+         "missing",
+         "unknown",
+         "none"
+        ]
+       },
+       "vs_default": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "ahead": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           },
+           "behind": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           }
+          },
+          "required": [
+           "ahead",
+           "behind"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "vs_remote": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "ahead": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           },
+           "behind": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           }
+          },
+          "required": [
+           "ahead",
+           "behind"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "path",
+       "name",
+       "head",
+       "branch",
+       "detached",
+       "locked",
+       "prunable",
+       "available",
+       "dirty",
+       "changes",
+       "last_commit_at",
+       "last_commit_subject",
+       "remote_branch",
+       "vs_default",
+       "vs_remote"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "branches": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "sha": {
+        "type": "string"
+       },
+       "committed_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "upstream": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "remote_sha": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "worktree": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "vs_default": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "ahead": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           },
+           "behind": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           }
+          },
+          "required": [
+           "ahead",
+           "behind"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "vs_remote": {
+        "anyOf": [
+         {
+          "type": "object",
+          "properties": {
+           "ahead": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           },
+           "behind": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+           }
+          },
+          "required": [
+           "ahead",
+           "behind"
+          ]
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "sha",
+       "committed_at",
+       "upstream",
+       "remote_sha",
+       "worktree",
+       "vs_default",
+       "vs_remote"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "remote_heads": {
+   "anyOf": [
+    {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "local_tags": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "commit": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "commit"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "remote_tags": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "commit": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "commit"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "pull_requests": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "number": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "title": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "author": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "branch": {
+        "type": "string"
+       },
+       "base": {
+        "type": "string"
+       },
+       "head_sha": {
+        "type": "string"
+       },
+       "head_repo": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "draft": {
+        "type": "boolean"
+       },
+       "mergeable": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "mergeable_state": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "review_decision": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "created_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "updated_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "additions": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "deletions": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "labels": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "requested_reviewers": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "changed_files": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "checks": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string"
+            },
+            "status": {
+             "type": "string"
+            },
+            "conclusion": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "url": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "started_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "completed_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "required": {
+             "type": [
+              "boolean",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "name",
+            "status",
+            "conclusion",
+            "url",
+            "started_at",
+            "completed_at",
+            "required"
+           ]
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "reviews": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "state": {
+             "type": "string"
+            },
+            "commit_id": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "submitted_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "author": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "state",
+            "commit_id",
+            "submitted_at",
+            "author"
+           ]
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "required_checks": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "unresolved_threads": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "number",
+       "title",
+       "url",
+       "author",
+       "branch",
+       "base",
+       "head_sha",
+       "head_repo",
+       "draft",
+       "mergeable",
+       "mergeable_state",
+       "review_decision",
+       "created_at",
+       "updated_at",
+       "additions",
+       "deletions",
+       "labels",
+       "requested_reviewers",
+       "changed_files",
+       "checks",
+       "reviews",
+       "required_checks",
+       "unresolved_threads"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "active_runs": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "name": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "conclusion": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "event": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "attempt": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "workflow_id": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "head_branch": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "head_sha": {
+        "type": "string"
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "created_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "started_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "updated_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pr_numbers": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": -9007199254740991,
+         "maximum": 9007199254740991
+        }
+       },
+       "jobs": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "integer",
+             "minimum": -9007199254740991,
+             "maximum": 9007199254740991
+            },
+            "name": {
+             "type": "string"
+            },
+            "status": {
+             "type": "string"
+            },
+            "conclusion": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "created_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "started_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "completed_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "runner_name": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "runner_group": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "labels": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "url": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "step": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "id",
+            "name",
+            "status",
+            "conclusion",
+            "created_at",
+            "started_at",
+            "completed_at",
+            "runner_name",
+            "runner_group",
+            "labels",
+            "url",
+            "step"
+           ]
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "status",
+       "conclusion",
+       "event",
+       "attempt",
+       "workflow_id",
+       "head_branch",
+       "head_sha",
+       "url",
+       "created_at",
+       "started_at",
+       "updated_at",
+       "pr_numbers",
+       "jobs"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "recent_runs": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "name": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "conclusion": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "event": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "attempt": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "workflow_id": {
+        "anyOf": [
+         {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "head_branch": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "head_sha": {
+        "type": "string"
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "created_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "started_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "updated_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "pr_numbers": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": -9007199254740991,
+         "maximum": 9007199254740991
+        }
+       },
+       "jobs": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "integer",
+             "minimum": -9007199254740991,
+             "maximum": 9007199254740991
+            },
+            "name": {
+             "type": "string"
+            },
+            "status": {
+             "type": "string"
+            },
+            "conclusion": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "created_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "started_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "completed_at": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "runner_name": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "runner_group": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "labels": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "url": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "step": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "id",
+            "name",
+            "status",
+            "conclusion",
+            "created_at",
+            "started_at",
+            "completed_at",
+            "runner_name",
+            "runner_group",
+            "labels",
+            "url",
+            "step"
+           ]
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "status",
+       "conclusion",
+       "event",
+       "attempt",
+       "workflow_id",
+       "head_branch",
+       "head_sha",
+       "url",
+       "created_at",
+       "started_at",
+       "updated_at",
+       "pr_numbers",
+       "jobs"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "runners": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "os": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": "string"
+       },
+       "busy": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       },
+       "labels": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "name",
+       "os",
+       "status",
+       "busy",
+       "labels"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "releases": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "tag_name": {
+        "type": "string"
+       },
+       "published_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "draft": {
+        "type": "boolean"
+       },
+       "prerelease": {
+        "type": "boolean"
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "tag_name",
+       "published_at",
+       "draft",
+       "prerelease",
+       "url"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "deployments": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "sha": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       },
+       "environment": {
+        "type": "string"
+       },
+       "created_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "state": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "sha",
+       "ref",
+       "environment",
+       "created_at",
+       "state",
+       "url"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "processes": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "pid": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       "command": {
+        "type": "string"
+       },
+       "worktree": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "pid",
+       "command",
+       "worktree"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "coordination_agents": {
+   "anyOf": [
+    {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "source": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "tool": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status_at": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "worktree": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "source",
+       "name",
+       "tool",
+       "status",
+       "status_at",
+       "worktree"
+      ]
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "coverage": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "enum": [
+       "repository",
+       "worktrees",
+       "branches",
+       "remote_heads",
+       "tags",
+       "pull_requests",
+       "pr_details",
+       "branch_protection",
+       "review_threads",
+       "active_runs",
+       "jobs",
+       "recent_runs",
+       "runners",
+       "releases",
+       "deployments",
+       "processes",
+       "coordination"
+      ]
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "complete",
+       "partial",
+       "unavailable",
+       "not_configured"
+      ]
+     },
+     "detail": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "source",
+     "state",
+     "detail"
+    ]
+   }
+  },
+  "errors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "message"
+    ]
+   }
+  }
+ },
+ "required": [
+  "schema_version",
+  "timestamp",
+  "hostname",
+  "repository",
+  "default_sha",
+  "worktrees",
+  "branches",
+  "remote_heads",
+  "local_tags",
+  "remote_tags",
+  "pull_requests",
+  "active_runs",
+  "recent_runs",
+  "runners",
+  "releases",
+  "deployments",
+  "processes",
+  "coordination_agents",
+  "coverage",
+  "errors"
+ ]
+}

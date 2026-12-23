@@ -1,65 +1,219 @@
 #!/usr/bin/env python3
-"""Render offline HTML and Markdown from a snapshot and structured analysis."""
-import argparse, html, json
-from pathlib import Path
-from urllib.parse import urlsplit
+"""Render report.html (self-contained dashboard) and report.md from a snapshot and an analysis."""
+from __future__ import annotations
 
-def esc(v): return html.escape(str(v), quote=True)
-def display(v): return 'Unknown' if v is None else json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else str(v)
-def link(v):
-    return '<a href="'+esc(v)+'">Open ↗</a>' if isinstance(v,str) and urlsplit(v).scheme=='https' and urlsplit(v).netloc else esc(display(v))
-def validate(a):
-    if a.get('schema_version')!=2 or not isinstance(a.get('sections'),list): raise ValueError('Invalid analysis version or sections')
-    for s in a['sections']:
-        if not isinstance(s.get('title'),str) or not isinstance(s.get('findings'),list): raise ValueError('Invalid section')
-        for f in s['findings']:
-            if not isinstance(f.get('text'),str) or f.get('confidence') not in ('verified','reported','inferred','unknown') or not isinstance(f.get('evidence'),list) or not all(isinstance(e,str) for e in f['evidence']): raise ValueError('Invalid finding')
-def render(s,a,previous=None,template=None):
-    validate(a)
-    if s.get('schema_version')!=2: raise ValueError('Invalid snapshot version')
-    if previous and (previous.get('repository') or {}).get('nameWithOwner')!= (s.get('repository') or {}).get('nameWithOwner'): raise ValueError('Different repositories')
-    h=[]; m=[]
-    def heading(t): h.append('<h2>'+esc(t)+'</h2>'); m.append('\n## '+t)
-    def table(title,rows,cols):
-        heading(title)
-        if rows is None: h.append('<p>Unknown — collection unavailable.</p>'); m.append('Unknown — collection unavailable.'); return
-        if not rows: h.append('<p>None returned.</p>'); m.append('None returned.'); return
-        h.append('<div class="scroll"><table><thead><tr>'+''.join('<th><button>'+esc(c)+'</button></th>' for c in cols)+'</tr></thead><tbody>')
-        m.extend(['| '+' | '.join(cols)+' |','| '+' | '.join('---' for _ in cols)+' |'])
-        for r in rows:
-            h.append('<tr>'+''.join('<td>'+ (link(r.get(c)) if c in ('url','html_url') else esc(display(r.get(c))))+'</td>' for c in cols)+'</tr>')
-            m.append('| '+' | '.join(display(r.get(c)).replace('|','\\|').replace('\n',' ') for c in cols)+' |')
-        h.append('</tbody></table></div>')
-    repo=(s.get('repository') or {}).get('nameWithOwner','Unknown repository'); stamp=s.get('timestamp','Unknown')
-    h.append('<h1>'+esc(repo)+' · Engineering status</h1><p>'+esc(stamp)+' · '+esc(s.get('hostname'))+' · '+esc(s.get('default_sha'))+'</p>'); m.append('# '+repo+' · Engineering status\n'+stamp)
-    for section in a['sections']:
-        heading(section['title'])
-        for f in section['findings']:
-            h.append('<article><small>'+esc(f['confidence'])+'</small><p>'+esc(f['text'])+'</p><details><summary>Evidence</summary>'+esc('; '.join(f['evidence']))+'</details></article>'); m.append('- **'+f['confidence']+'**: '+f['text']+' (Evidence: '+ '; '.join(f['evidence'])+')')
-    table('Pull requests',s.get('open_prs'),['number','title','branch','draft','mergeable_state','head_sha','url'])
-    table('Worktrees',s.get('worktrees'),['path','branch','HEAD','dirty','ahead_behind_default','ahead_behind_remote','last_commit'])
-    runs=s.get('active_runs'); table('Active workflows',runs,['id','name','status','head_branch','created_at','html_url'])
-    table('Jobs',None if runs is None or any(r.get('jobs') is None for r in runs) else [dict(j,run=r['id']) for r in runs for j in r['jobs']],['run','name','status','runner_name','started_at','completed_at'])
-    table('Published releases',s.get('latest_releases'),['tag_name','published_at','draft','prerelease','html_url'])
-    table('Runners',s.get('runners'),['name','status','busy'])
-    if previous:
-        heading('Changes since previous snapshot')
-        for key,idkey in [('open_prs','number'),('worktrees','path'),('active_runs','id')]:
-            old,new=previous.get(key),s.get(key)
-            msg=key+': comparison unavailable' if old is None or new is None else key+': added '+str(sorted(set(x[idkey] for x in new)-set(x[idkey] for x in old)))+'; no longer listed '+str(sorted(set(x[idkey] for x in old)-set(x[idkey] for x in new)))
-            h.append('<p>'+esc(msg)+'</p>'); m.append(msg)
-    heading('Coverage and collection errors'); h.append('<pre>'+esc(display({'states':s.get('run_state_coverage'),'errors':s.get('errors')}))+'</pre>'); m.append('```json\n'+json.dumps({'states':s.get('run_state_coverage'),'errors':s.get('errors')},indent=2)+'\n```')
-    h.append('<details><summary>Full collected evidence</summary><pre>'+esc(json.dumps(s,indent=2,ensure_ascii=False))+'</pre></details>')
-    template = Path(template) if template is not None else Path(__file__).resolve().parents[1] / 'templates' / 'index.html'
-    if template.exists():
-        source = template.read_text(encoding='utf-8')
-        marker = '__REPO_STATUS_DATA__'
-        if source.count(marker) != 1: raise ValueError('Invalid dashboard template marker')
-        payload = json.dumps({'snapshot':s,'analysis':a,'previous':previous}, ensure_ascii=True).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
-        return source.replace(marker,payload), '\n'.join(m)+'\n'
-    import warnings
-    warnings.warn('Svelte dashboard not built; using v2 fallback. See frontend build instructions.')
-    return TEMPLATE.replace('<!--BODY-->','\n'.join(h)), '\n'.join(m)+'\n'
-TEMPLATE='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repository status</title><style>:root{color-scheme:light dark;font:15px system-ui}body{max-width:1440px;margin:auto;padding:24px}h1{font-size:28px}h2{margin-top:32px;font-size:20px}article{border:1px solid #8885;border-radius:8px;padding:12px;margin:8px 0}article p{margin:6px 0}small{font-weight:bold;text-transform:uppercase}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid #8885;overflow-wrap:anywhere}th button{font:inherit;font-weight:bold;border:0;background:none;color:inherit;cursor:pointer}input{padding:10px;width:min(95%,420px)}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}summary{cursor:pointer}@media print{input{display:none}body{padding:0}table{font-size:10px}}</style><body><label>Filter tables <input id="filter" type="search"></label><!--BODY--><script>document.querySelector('#filter').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))});document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{let t=b.closest('table'),i=b.closest('th').cellIndex,d=b.dataset.dir==='1'?-1:1;b.dataset.dir=d;Array.from(t.tBodies[0].rows).sort((a,c)=>d*a.cells[i].textContent.localeCompare(c.cells[i].textContent,undefined,{numeric:true})).forEach(r=>t.tBodies[0].append(r))}));</script></body></html>'''
-if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--snapshot',required=True); p.add_argument('--analysis',required=True); p.add_argument('--previous'); p.add_argument('--out',required=True); x=p.parse_args(); load=lambda f:json.loads(Path(f).read_text()); h,m=render(load(x.snapshot),load(x.analysis),load(x.previous) if x.previous else None); out=Path(x.out); out.mkdir(parents=True,exist_ok=True); (out/'report.html').write_text(h); (out/'report.md').write_text(m)
+import argparse
+import itertools
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import normalise  # noqa: E402
+from redact import redact  # noqa: E402
+from validate import validate  # noqa: E402
+
+GENERATOR_VERSION = "4.0.0"
+TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "index.html"
+MARKER = "__REPO_STATUS_DATA__"
+REBUILD = "rebuild it with `cd frontend && bun install && bun run build`, or reinstall the skill"
+
+
+class RenderError(Exception):
+    pass
+
+
+def overlaps(snapshot: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Pairs of open pull requests that change the same files."""
+    pulls = [p for p in snapshot.get("pull_requests") or [] if p["changed_files"]]
+    found = []
+    for a, b in itertools.combinations(sorted(pulls, key=lambda p: p["number"]), 2):
+        shared = sorted(set(a["changed_files"]) & set(b["changed_files"]))
+        if shared:
+            found.append({"prs": [a["number"], b["number"]], "files": shared})
+    return sorted(found, key=lambda o: -len(o["files"]))
+
+
+def _short(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    text = str(value)
+    return text[:8] if re.fullmatch(r"[0-9a-f]{40}", text) else text
+
+
+def changes(old: Dict[str, Any], new: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """What moved between two snapshots. Collections missing on either side are skipped, not reported as removals."""
+    before_repo, after_repo = ((s["repository"] or {}).get("name_with_owner") for s in (old, new))
+    if before_repo != after_repo:
+        raise RenderError(f"--previous is a snapshot of {before_repo}, not {after_repo}")
+    found: List[Dict[str, Any]] = []
+
+    def add(kind, key, label, change, field=None, before=None, after=None):
+        found.append({"kind": kind, "key": str(key), "label": label, "change": change, "field": field, "before": _short(before), "after": _short(after)})
+
+    if old["default_sha"] and new["default_sha"] and old["default_sha"] != new["default_sha"]:
+        add("default_branch", "default", "Default branch moved", "changed", "Commit", old["default_sha"], new["default_sha"])
+
+    def compare(kind, collection, key, label, fields):
+        if old[collection] is None or new[collection] is None:
+            return
+        a, b = ({item[key]: item for item in s[collection]} for s in (old, new))
+        for k in b.keys() - a.keys():
+            add(kind, k, label(b[k]), "added")
+        for k in a.keys() - b.keys():
+            add(kind, k, label(a[k]), "removed")
+        for k in a.keys() & b.keys():
+            for name, read in fields:
+                was, now = read(a[k]), read(b[k])
+                if was is not None and now is not None and was != now:
+                    add(kind, k, label(b[k]), "changed", name, was, now)
+
+    def failing(pr):
+        return None if pr["checks"] is None else sum(c["conclusion"] in ("failure", "timed_out", "error") for c in pr["checks"])
+
+    compare("pr", "pull_requests", "number", lambda p: f"#{p['number']} {p['title']}", [
+        ("Head commit", lambda p: p["head_sha"]), ("Draft", lambda p: p["draft"]), ("Merge state", lambda p: p["mergeable_state"]),
+        ("Review decision", lambda p: p["review_decision"]), ("Failing checks", failing),
+    ])
+    compare("worktree", "worktrees", "path", lambda t: t["name"], [
+        ("Uncommitted changes", lambda t: t["dirty"]), ("Head commit", lambda t: t["head"]), ("Branch", lambda t: t["branch"]),
+    ])
+    compare("run", "active_runs", "id", lambda r: f"{r['name']} on {r['head_branch']}", [("Status", lambda r: r["status"])])
+    compare("release", "releases", "tag_name", lambda r: r["tag_name"], [("Draft", lambda r: r["draft"])])
+    compare("branch", "branches", "name", lambda b: b["name"], [])
+    finished = {str(r["id"]): r["conclusion"] for r in new["recent_runs"] or []}
+    for item in found:
+        if item["kind"] == "run" and item["change"] == "removed" and finished.get(item["key"]):
+            item["label"] += f" (finished: {finished[item['key']]})"
+    return sorted(found, key=lambda c: (c["kind"], c["key"]))
+
+
+def upgrade(snapshot: Dict[str, Any]) -> Dict[str, Any]:
+    version = snapshot.get("schema_version")
+    if version == 2:
+        return normalise.snapshot_v2(snapshot)
+    if version != 3:
+        raise RenderError(f"unsupported snapshot schema_version {version!r}; this renderer reads 2 and 3")
+    return snapshot
+
+
+def build_payload(snapshot: Dict[str, Any], analysis: Dict[str, Any], previous: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    snapshot = upgrade(snapshot)
+    version = analysis.get("schema_version")
+    legacy = version == 2
+    if legacy:
+        analysis = normalise.analysis_v2(analysis)
+    elif version != 3:
+        raise RenderError(f"unsupported analysis schema_version {version!r}; this renderer reads 2 and 3")
+    errors = validate(snapshot, analysis, legacy=legacy)
+    if errors:
+        raise RenderError("the inputs do not pass validation:\n  " + "\n  ".join(errors[:40]))
+    previous = upgrade(previous) if previous else None
+    # Fill optional collections so the dashboard never has to guess at absent keys.
+    complete = {
+        "agents": [], "attention": [], "pull_requests": [], "worktrees": [], "findings": [], "limitations": [],
+        **analysis,
+        "ci": {"bottlenecks": [], "redundant_runs": [], "failures": [], **analysis.get("ci", {})},
+        "integration": {"existing_plan": None, "dependencies": [], "waves": [], "semantic_conflicts": [], **analysis.get("integration", {})},
+    }
+    return redact({
+        "generator_version": GENERATOR_VERSION, "snapshot": snapshot, "analysis": complete, "legacy_analysis": legacy,
+        "previous": {"timestamp": previous["timestamp"]} if previous else None,
+        "changes": changes(previous, snapshot) if previous else None, "overlaps": overlaps(snapshot),
+    })
+
+
+def embed(payload: Dict[str, Any], template: Path = TEMPLATE) -> str:
+    if not template.is_file():
+        raise RenderError(f"dashboard template {template} is missing; {REBUILD}. Use --markdown-only for report.md alone.")
+    source = template.read_text(encoding="utf-8")
+    if source.count(MARKER) != 1:
+        raise RenderError(f"dashboard template {template} is broken (data marker found {source.count(MARKER)} times); {REBUILD}")
+    # ensure_ascii covers U+2028 and U+2029; escaping <, > and & keeps data from closing the script element.
+    data = json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
+    data = data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return source.replace(MARKER, data)
+
+
+def md(value: Any) -> str:
+    """Untrusted text as inert, single-line Markdown."""
+    text = " ".join(str(value).split())
+    return re.sub(r"([\\`*_\[\]<>|#])", r"\\\1", text)
+
+
+def fenced(text: str) -> str:
+    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return f"{fence}text\n{text}\n{fence}"
+
+
+def markdown(payload: Dict[str, Any]) -> str:
+    s, a = payload["snapshot"], payload["analysis"]
+    repo = (s["repository"] or {}).get("name_with_owner", "Unverified repository")
+    out = [f"# {md(repo)} status", f"Snapshot taken {md(s['timestamp'])}. It does not update.", "", f"**{md(a['summary']['headline'])}**"]
+    gaps = [c for c in s["coverage"] if c["state"] in ("partial", "unavailable")]
+    if gaps:
+        out += ["", "Collected partially: " + ", ".join(md(c["source"]) for c in gaps) + "."]
+    attention = sorted(a["attention"], key=lambda i: i["priority"])
+    chosen = next((i for i in attention if i["id"] == a["summary"].get("next_action_id")), None)
+    if chosen:
+        out += ["", "## Do next", f"{chosen['priority']} {md(chosen['title'])}: {md(chosen['action'])}", md(chosen["reason"])]
+        prompt = chosen.get("prompt")
+        if prompt:
+            steps = "\n".join(f"- {v}" for v in prompt["validation"])
+            out.append(fenced(f"Task: {prompt['task']}\nObserved issue: {prompt['observed_issue']}\nProposed approach: {prompt['proposed_solution']}\nRequired validation:\n{steps}\nExpected outcome: {prompt['expected_outcome']}"))
+    if attention:
+        out += ["", "## Attention", "| Priority | Item | Action |", "| --- | --- | --- |"]
+        out += [f"| {i['priority']} | {md(i['title'])} | {md(i['action'])} |" for i in attention]
+    by_number = {p["number"]: p for p in a["pull_requests"]}
+    out += ["", "## Pull requests"]
+    if s["pull_requests"] is None:
+        out.append("Could not be collected.")
+    else:
+        out += ["| PR | Title | Readiness | Next action |", "| --- | --- | --- | --- |"]
+        for p in s["pull_requests"]:
+            note = by_number.get(p["number"], {})
+            out.append(f"| #{p['number']} | {md(p['title'])} | {md(note.get('readiness', 'unknown'))} | {md(note.get('next_action', 'Assess'))} |")
+    release = a.get("release")
+    if release:
+        out += ["", "## Release gates"] + [f"- {md(g['state'])}: {md(g['label'])}" for g in release.get("gates", [])]
+    out += ["", "## Limitations"] + [f"- {md(x)}" for x in a["limitations"] or ["None recorded."]]
+    return "\n".join(out) + "\n"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", required=True)
+    parser.add_argument("--analysis", required=True)
+    parser.add_argument("--previous", help="an earlier snapshot of the same repository")
+    parser.add_argument("--out", required=True, help="output directory, outside the repository")
+    parser.add_argument("--markdown-only", action="store_true", help="write report.md without the HTML dashboard")
+    args = parser.parse_args()
+
+    def load(path: str) -> Dict[str, Any]:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+
+    try:
+        payload = build_payload(load(args.snapshot), load(args.analysis), load(args.previous) if args.previous else None)
+        html = None if args.markdown_only else embed(payload)
+    except (OSError, ValueError, RenderError) as error:
+        print(f"render: {error}", file=sys.stderr)
+        return 1
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text(markdown(payload), encoding="utf-8")
+    written = [out / "report.md"]
+    if html is not None:
+        (out / "report.html").write_text(html, encoding="utf-8")
+        written.insert(0, out / "report.html")
+    for path in written:
+        print(path.resolve())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

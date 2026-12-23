@@ -1,7 +1,11 @@
 # Verification
 
-- Local inventory: include primary, linked, detached, locked and prunable worktrees; report status counts, last commit, unpublished commits and branch divergence. A stale timestamp does not prove abandonment. Local-only branches and remote branches without PRs are separate categories. Do not confuse cached tracking refs with live remote state.
-- Compare SHA pairs with `git rev-list --left-right --count A...B` only when both objects exist. Squash merges can defeat ancestry checks; use PR history and patch evidence before calling work unmerged or safe to clean.
-- PR identity: match head repository plus head ref; fork PRs may share names. Inspect `gh pr view NUMBER --json headRefOid,baseRefName,mergeStateStatus,mergeable,reviewDecision,statusCheckRollup,isDraft,updatedAt,url` and `gh pr checks NUMBER --required`. Nonzero checks exit status may indicate pending or failing checks, not a query failure. Verify applicable rulesets/protection when permitted; unknown requirements mean readiness is unknown, not green. Check unresolved review threads via paginated GraphQL if relevant.
-- CI: inspect jobs for every active run, including waiting, pending, requested and queued states. Distinguish workflow queue, job queue, approval and dependency waits; infer runner starvation only with evidence. Inspect workflow definitions for concurrency and runner labels, and runner API if authorised. Report run attempt, head SHA, job and links. Old successful runs do not validate a newer SHA. Estimate remaining time only from comparable historical runs, with uncertainty.
-- Failures: examine relevant failed job logs selectively; distinguish pre-existing failures, flaky tests and implementation failures only with supporting evidence. Never print secrets or full logs.
+The snapshot already holds worktrees, branches, tags, pull requests with checks, reviews and unresolved thread counts, runs, jobs, runners, releases and deployments. Go to GitHub or git only for what it cannot answer.
+
+- **Failed checks**: read the failing step's log (`gh run view <run> --log-failed`). Compare with the default branch before calling a failure pre-existing or flaky. Quote the error, not the log, and never copy secrets.
+- **Reviews**: an approval on an older commit does not cover the head. Read unresolved threads when they decide readiness.
+- **Required checks**: `required_checks: null` means the rules could not be read, not that there are none.
+- **Runs**: an old green run says nothing about a newer head. A run on a replaced commit is superseded; check no deployment or artefact depends on it before calling it redundant.
+- **Queues**: blame runners only when every matching runner is busy or offline. Approval and concurrency waits are different problems.
+- **Worktrees**: `vs_remote: null` means unpushed work cannot be ruled out. Squash merges defeat ancestry checks, so use pull request history before calling a branch merged.
+- **Coverage**: a source marked `partial` or `unavailable` is a blind spot. Say what it hides.

@@ -1,1 +1,33 @@
-{"name":"repo-status-dashboard","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"svelte":"^5.0.0","@tanstack/table-core":"^8.21.3"},"devDependencies":{"vite":"^6.0.0","@sveltejs/vite-plugin-svelte":"^5.0.0","tailwindcss":"^4.0.0","@tailwindcss/vite":"^4.0.0","vite-plugin-singlefile":"^2.2.0"}}
+{
+  "name": "repo-status-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "emit-schema": "bun scripts/emit-schema.ts",
+    "build": "bun run emit-schema && vite build && bun scripts/allow-font.ts",
+    "dev": "vite",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "bun test tests/unit",
+    "e2e": "playwright test --project=e2e",
+    "screenshots": "playwright test --project=screenshots"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@lucide/svelte": "^1.95.0",
+    "@tanstack/table-core": "^8.21.3",
+    "date-fns": "^4.4.0",
+    "svelte": "^5.63.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

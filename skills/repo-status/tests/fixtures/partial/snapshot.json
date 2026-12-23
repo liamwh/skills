@@ -1,0 +1,165 @@
+{
+ "schema_version": 3,
+ "timestamp": "2026-12-23T09:30:00+00:00",
+ "hostname": "build-host",
+ "repository": {
+  "name_with_owner": "acme/ledger-platform",
+  "url": "https://github.com/acme/ledger-platform",
+  "default_branch": "main"
+ },
+ "default_sha": "b28b7af69320201d1cf206ebf28373980add1451",
+ "worktrees": [
+  {
+   "path": "/work/ledger",
+   "name": "ledger",
+   "head": "c8e51043f21e4a2a30cb21e3fe3fa809586da90b",
+   "branch": "refs/heads/main",
+   "detached": false,
+   "locked": false,
+   "prunable": false,
+   "available": true,
+   "dirty": false,
+   "changes": {
+    "staged": 0,
+    "unstaged": 0,
+    "untracked": 0
+   },
+   "last_commit_at": "2026-12-23T04:30:00+00:00",
+   "last_commit_subject": "Adjust ledger posting",
+   "remote_branch": "unknown",
+   "vs_default": null,
+   "vs_remote": null
+  }
+ ],
+ "branches": null,
+ "remote_heads": null,
+ "local_tags": null,
+ "remote_tags": null,
+ "pull_requests": [
+  {
+   "number": 12,
+   "title": "Cache exchange rates",
+   "url": "https://github.com/acme/ledger-platform/pull/12",
+   "author": "lwh",
+   "branch": "feat/rate-cache",
+   "base": "main",
+   "head_sha": "a49e5c2803ff996f549cdf7cf9724e57989678e1",
+   "head_repo": "acme/ledger-platform",
+   "draft": false,
+   "mergeable": null,
+   "mergeable_state": null,
+   "review_decision": null,
+   "created_at": "2026-12-20T14:50:00+00:00",
+   "updated_at": "2026-12-23T09:18:00+00:00",
+   "additions": 132,
+   "deletions": 14,
+   "labels": [],
+   "requested_reviewers": [],
+   "changed_files": null,
+   "checks": null,
+   "reviews": null,
+   "required_checks": null,
+   "unresolved_threads": null
+  }
+ ],
+ "active_runs": null,
+ "recent_runs": null,
+ "runners": null,
+ "releases": null,
+ "deployments": null,
+ "processes": null,
+ "coordination_agents": null,
+ "coverage": [
+  {
+   "source": "repository",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "worktrees",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "branches",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "remote_heads",
+   "state": "unavailable",
+   "detail": "exit 128: could not reach origin"
+  },
+  {
+   "source": "tags",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "pull_requests",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "pr_details",
+   "state": "partial",
+   "detail": "HTTP 502"
+  },
+  {
+   "source": "branch_protection",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "review_threads",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "active_runs",
+   "state": "unavailable",
+   "detail": "HTTP 502"
+  },
+  {
+   "source": "jobs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "recent_runs",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "runners",
+   "state": "unavailable",
+   "detail": "HTTP 403"
+  },
+  {
+   "source": "releases",
+   "state": "unavailable",
+   "detail": "HTTP 502"
+  },
+  {
+   "source": "deployments",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "processes",
+   "state": "complete",
+   "detail": null
+  },
+  {
+   "source": "coordination",
+   "state": "not_configured",
+   "detail": "hcom is not installed"
+  }
+ ],
+ "errors": [
+  {
+   "source": "active_runs",
+   "message": "exit 1: HTTP 502"
+  }
+ ]
+}

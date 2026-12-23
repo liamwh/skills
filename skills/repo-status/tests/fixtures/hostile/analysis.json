@@ -1,0 +1,56 @@
+{
+ "schema_version": 3,
+ "summary": {
+  "headline": "Metadata tries to inject markup </script><script>window.__pwned=1</script><img src=x onerror=window.__pwned=2>",
+  "next_action_id": "x"
+ },
+ "agents": [],
+ "attention": [
+  {
+   "id": "x",
+   "priority": "P1",
+   "title": "</script><script>window.__pwned=1</script><img src=x onerror=window.__pwned=2>",
+   "lane": "decision",
+   "owner": {
+    "kind": "unknown"
+   },
+   "refs": {
+    "prs": [
+     1
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "</script><script>window.__pwned=1</script><img src=x onerror=window.__pwned=2>",
+   "consequence": "Work waits.",
+   "blocks": [],
+   "action": "</script><script>window.__pwned=1</script><img src=x onerror=window.__pwned=2>",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "javascript:window.__pwned=5",
+    "data:text/html,<script>1</script>"
+   ]
+  }
+ ],
+ "pull_requests": [
+  {
+   "number": 1,
+   "readiness": "unknown",
+   "readiness_reason": "</script><script>window.__pwned=1</script><img src=x onerror=window.__pwned=2>",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "</script><script>window.__pwned=1</script><img src=x onerror=window.__pwned=2>",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  }
+ ],
+ "worktrees": [],
+ "limitations": []
+}

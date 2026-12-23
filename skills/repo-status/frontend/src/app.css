@@ -1,2 +1,114 @@
 @import 'tailwindcss';
-@layer base { :root { color-scheme: light dark; } }
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-weight: 400 750;
+  font-stretch: 72% 100%;
+  font-display: block;
+  src: url('./assets/archivo-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-weight: 400 750;
+  font-stretch: 72% 100%;
+  font-display: block;
+  src: url('./assets/archivo-latin-ext.woff2') format('woff2-variations');
+  unicode-range: U+0100-017F, U+0218-021B;
+}
+
+:root {
+  color-scheme: light;
+  --ground: #f8faf9;
+  --rail: #e4ebe9;
+  --surface: #ffffff;
+  --line: #d3dedc;
+  --rule: #b7c6c3;
+  --fg: #0d2b33;
+  --muted: #47616a;
+  --slip: #0d2b33;
+  --slip-fg: #f8faf9;
+  --slip-muted: #b4cbd0;
+  --pass: #17673f;
+  --run: #1f56b0;
+  --wait: #855309;
+  --fail: #a92d25;
+  --draft: #6a3fac;
+  --unknown: #53676c;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #081a20;
+  --rail: #0b2128;
+  --surface: #0f2830;
+  --line: #1f3d46;
+  --rule: #31555f;
+  --fg: #e4ebe9;
+  --muted: #94aeb3;
+  --slip: #e4ebe9;
+  --slip-fg: #0d2b33;
+  --slip-muted: #38555e;
+  --pass: #63d197;
+  --run: #88b6ff;
+  --wait: #e8b760;
+  --fail: #ff948a;
+  --draft: #c2a4ff;
+  --unknown: #94aeb3;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-rail: var(--rail);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-slip: var(--slip);
+  --color-slip-fg: var(--slip-fg);
+  --color-slip-muted: var(--slip-muted);
+  --color-pass: var(--pass);
+  --color-run: var(--run);
+  --color-wait: var(--wait);
+  --color-fail: var(--fail);
+  --color-draft: var(--draft);
+  --color-unknown: var(--unknown);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body { background: var(--ground); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--run); outline-offset: 2px; border-radius: 2px; }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; }
+  h2, h3 { text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+}
+
+@layer components {
+  /* The width axis carries hierarchy: condensed and heavy for figures and instructions. */
+  .display { font-stretch: 72%; font-weight: 750; letter-spacing: -0.005em; }
+  .code { font-family: var(--font-mono); font-size: 0.86em; }
+  .link { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .link:hover { text-decoration-color: currentColor; }
+  .btn { display: inline-flex; align-items: center; gap: 0.375rem; border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.55rem; font-weight: 560; font-size: 13px; white-space: nowrap; background: var(--surface); color: var(--fg); }
+  .btn:hover:not(:disabled) { border-color: var(--fg); }
+  .btn:disabled { opacity: 0.45; }
+  .field { border: 1px solid var(--rule); border-radius: 4px; padding: 0.25rem 0.55rem; background: var(--surface); color: var(--fg); font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  nav, .no-print { display: none !important; }
+}

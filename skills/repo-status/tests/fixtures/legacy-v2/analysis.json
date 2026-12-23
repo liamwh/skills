@@ -1,0 +1,15 @@
+{
+ "schema_version": 2,
+ "sections": [
+  {
+   "title": "Summary",
+   "findings": [
+    {
+     "text": "One pull request is open.",
+     "confidence": "verified",
+     "evidence": []
+    }
+   ]
+  }
+ ]
+}

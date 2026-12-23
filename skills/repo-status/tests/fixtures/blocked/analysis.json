@@ -1,0 +1,380 @@
+{
+ "schema_version": 3,
+ "summary": {
+  "headline": "The v2.4.0 release is blocked three ways: a failed migration rehearsal, a disputed API change and a tag on the wrong commit.",
+  "next_action_id": "tag",
+  "next_action_rationale": "a wrong tag would ship unreviewed code"
+ },
+ "agents": [],
+ "attention": [
+  {
+   "id": "tag",
+   "priority": "P0",
+   "title": "Decide what the v2.4.0 tag should point at",
+   "lane": "decision",
+   "owner": {
+    "kind": "human",
+    "name": "you"
+   },
+   "refs": {
+    "prs": [],
+    "branches": [],
+    "worktrees": [],
+    "runs": [],
+    "release": "v2.4.0"
+   },
+   "reason": "The remote tag and the local tag name different commits.",
+   "consequence": "A publish job would build the wrong commit.",
+   "blocks": [
+    "release"
+   ],
+   "action": "Compare both commits, then delete and recreate the tag only after you choose one.",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "id": "rehearsal",
+   "priority": "P0",
+   "title": "Fix the failing migration rehearsal on #77",
+   "lane": "new_agent",
+   "owner": {
+    "kind": "unknown"
+   },
+   "refs": {
+    "prs": [
+     77
+    ],
+    "branches": [
+     "feat/journal-migration"
+    ],
+    "worktrees": [],
+    "runs": [
+     501
+    ]
+   },
+   "reason": "Required check ci / verify fails at Run migration rehearsal.",
+   "consequence": "The journal migration cannot merge.",
+   "blocks": [
+    "integration",
+    "release"
+   ],
+   "action": "Start an agent on the rehearsal failure.",
+   "interaction": "new_agent",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "prompt": {
+    "recipient": {
+     "mode": "new",
+     "label": "migration fixer"
+    },
+    "task": "Repair the journal migration rehearsal",
+    "observed_issue": "ci / verify fails at Run migration rehearsal on #77.",
+    "proposed_solution": "Reproduce the rehearsal locally, fix the backfill ordering, and keep the migration reversible.",
+    "validation": [
+     "Run the rehearsal against a copy of the seed data",
+     "All required checks pass on the new head"
+    ],
+    "expected_outcome": "Green required checks on #77 and a note on rollback.",
+    "pr": 77
+   }
+  },
+  {
+   "id": "review",
+   "priority": "P1",
+   "title": "Answer the three open review threads on #78",
+   "lane": "intervention",
+   "owner": {
+    "kind": "unknown"
+   },
+   "refs": {
+    "prs": [
+     78
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "Changes were requested and three threads are unresolved.",
+   "consequence": "Idempotency keys miss the release.",
+   "blocks": [
+    "integration"
+   ],
+   "action": "Find who wrote #78 and hand them the threads.",
+   "interaction": "existing_agent",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "prompt": {
+    "recipient": {
+     "mode": "existing",
+     "label": "the author of #78"
+    },
+    "task": "Resolve review on #78",
+    "observed_issue": "Three review threads are unresolved.",
+    "proposed_solution": "Address each thread or reply with the reason not to.",
+    "validation": [
+     "Every thread resolved",
+     "Required checks pass"
+    ],
+    "expected_outcome": "Approval on the current head.",
+    "pr": 78
+   }
+  },
+  {
+   "id": "orphan",
+   "priority": "P2",
+   "title": "Claim or park the detached worktree with uncommitted work",
+   "lane": "deferred",
+   "owner": {
+    "kind": "unknown"
+   },
+   "refs": {
+    "prs": [],
+    "branches": [],
+    "worktrees": [
+     "/work/orphan"
+    ],
+    "runs": []
+   },
+   "reason": "Detached HEAD, 2 staged files, no owner.",
+   "consequence": "Work can be lost when the folder is cleaned up.",
+   "blocks": [],
+   "action": "Commit it to a branch or discard it on purpose.",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  }
+ ],
+ "pull_requests": [
+  {
+   "number": 77,
+   "readiness": "blocked",
+   "readiness_reason": "Repair the migration rehearsal",
+   "required_ci": "failing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "high",
+   "release": "included",
+   "next_action": "Repair the migration rehearsal",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "risk_reason": "Schema migration"
+  },
+  {
+   "number": 78,
+   "readiness": "requires_changes",
+   "readiness_reason": "Resolve review threads",
+   "required_ci": "passing",
+   "review": "changes_requested",
+   "depends_on": [],
+   "integration_risk": "medium",
+   "release": "included",
+   "next_action": "Resolve review threads",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "number": 79,
+   "readiness": "requires_changes",
+   "readiness_reason": "Rebase onto main",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "medium",
+   "release": "excluded",
+   "next_action": "Rebase onto main",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  }
+ ],
+ "worktrees": [
+  {
+   "path": "/work/orphan",
+   "disposition": "recovery",
+   "reason": "Uncommitted work on a detached HEAD",
+   "confidence": "verified",
+   "evidence": [
+    "git status"
+   ]
+  }
+ ],
+ "limitations": [],
+ "release": {
+  "scope": "planned",
+  "latest_published": {
+   "version": "v2.3.0",
+   "at": "2026-12-20T09:30:00+00:00",
+   "url": "https://github.com/acme/ledger-platform/releases/tag/v2.3.0"
+  },
+  "latest_deployed": {
+   "version": "v2.2.1",
+   "environment": "production",
+   "state": "deployed_unverified",
+   "note": "No post-deploy check recorded.",
+   "confidence": "reported",
+   "evidence": []
+  },
+  "intended": {
+   "version": "v2.4.0",
+   "commit": "4e6e1df5c5025045a92f4b446ee70e447afffbf3"
+  },
+  "tag_checks": [
+   {
+    "tag": "v2.4.0",
+    "state": "mismatch",
+    "text": "Local and remote point at different commits. Do not push it.",
+    "confidence": "verified",
+    "evidence": [
+     "git ls-remote --tags origin"
+    ]
+   }
+  ],
+  "progression": [
+   {
+    "stage": "merged",
+    "state": "blocked",
+    "detail": "2 pull requests open",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "stage": "version_bumped",
+    "state": "done",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "stage": "tagged",
+    "state": "blocked",
+    "detail": "Tag mismatch",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "stage": "built",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "published",
+    "state": "pending",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "stage": "deployed",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "verified",
+    "state": "unknown",
+    "confidence": "unknown",
+    "evidence": []
+   }
+  ],
+  "gates": [
+   {
+    "id": "checks",
+    "label": "Required checks pass",
+    "stage": "merge",
+    "state": "failed",
+    "detail": "ci / verify on #77",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "id": "review",
+    "label": "Changes approved",
+    "stage": "merge",
+    "state": "blocked",
+    "detail": "#78 has requested changes",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "id": "tag",
+    "label": "Tag points at the release commit",
+    "stage": "publish",
+    "state": "failed",
+    "confidence": "verified",
+    "evidence": [
+     "git ls-remote"
+    ]
+   },
+   {
+    "id": "rollback",
+    "label": "Rollback rehearsed",
+    "stage": "deploy",
+    "state": "unknown",
+    "confidence": "unknown",
+    "evidence": []
+   }
+  ],
+  "included_prs": [
+   77,
+   78
+  ],
+  "excluded_prs": [
+   {
+    "number": 79,
+    "reason": "Conflicts with main"
+   }
+  ],
+  "risks": [
+   {
+    "kind": "migration",
+    "severity": "high",
+    "text": "The journal backfill is not yet reversible.",
+    "confidence": "inferred",
+    "evidence": []
+   }
+  ],
+  "post_merge_validation": [
+   "Reconcile balances against the previous day",
+   "Watch payment intent error rate for one hour"
+  ],
+  "sequence": [
+   {
+    "step": "Repair and merge #77"
+   },
+   {
+    "step": "Merge #78"
+   },
+   {
+    "step": "Retag the merge commit"
+   },
+   {
+    "step": "Publish, deploy, verify"
+   }
+  ]
+ }
+}

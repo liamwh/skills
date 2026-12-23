@@ -1,0 +1,99 @@
+{
+ "schema_version": 3,
+ "summary": {
+  "headline": "Two pull requests are ready to merge and nothing is blocked."
+ },
+ "agents": [
+  {
+   "id": "a-kestrel",
+   "name": "kestrel",
+   "kind": "omp",
+   "task": "Idempotent settlement posting",
+   "prs": [
+    41
+   ],
+   "branches": [],
+   "worktrees": [],
+   "reported": {
+    "state": "working",
+    "text": "Finishing post-merge checks",
+    "at": "2026-12-23T09:24:00+00:00",
+    "source": "hcom"
+   },
+   "verified": {
+    "state": "unknown",
+    "evidence": []
+   },
+   "blocker": null,
+   "depends_on_agents": [],
+   "interaction": "leave_alone",
+   "interaction_reason": "Finishing post-merge checks",
+   "confidence": "reported",
+   "evidence": [
+    "hcom transcript"
+   ]
+  }
+ ],
+ "attention": [],
+ "pull_requests": [
+  {
+   "number": 41,
+   "readiness": "ready",
+   "readiness_reason": "Merge",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "Merge",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-kestrel"
+  },
+  {
+   "number": 42,
+   "readiness": "ready",
+   "readiness_reason": "Merge",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "Merge",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  }
+ ],
+ "worktrees": [],
+ "limitations": [],
+ "integration": {
+  "existing_plan": null,
+  "dependencies": [],
+  "semantic_conflicts": [],
+  "waves": [
+   {
+    "wave": 1,
+    "prs": [
+     41,
+     42
+    ],
+    "prerequisites": [],
+    "revalidation": [],
+    "rationale": "Independent changes",
+    "deviates_from_plan": false
+   }
+  ]
+ },
+ "release": {
+  "scope": "not_planned",
+  "latest_published": {
+   "version": "v2.3.0"
+  },
+  "progression": [],
+  "gates": []
+ }
+}

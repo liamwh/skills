@@ -1,16 +1,106 @@
-<script>
- import Table from './Table.svelte';
- let {data}=$props();
- const s=data.snapshot,a=data.analysis;
- const runs=s.active_runs;
- const jobs=runs==null||runs.some(r=>r.jobs==null)?null:runs.flatMap(r=>r.jobs.map(j=>({...j,run:r.id})));
- const tables=[['Pull requests',s.open_prs,['number','title','branch','draft','mergeable_state','head_sha','url']],['Worktrees',s.worktrees,['path','branch','HEAD','dirty','ahead_behind_default','ahead_behind_remote','last_commit']],['Active workflows',runs,['id','name','status','head_branch','created_at','html_url']],['Jobs',jobs,['run','name','status','runner_name','started_at','completed_at']],['Published releases',s.latest_releases,['tag_name','published_at','draft','prerelease','html_url']],['Runners',s.runners,['name','status','busy']]];
+<script lang="ts">
+  import Monitor from '@lucide/svelte/icons/monitor';
+  import Sun from '@lucide/svelte/icons/sun';
+  import Moon from '@lucide/svelte/icons/moon';
+  import type { Payload } from './lib/schema/payload';
+  import { theme, type ThemeMode } from './lib/theme.svelte';
+  import { blockers, coverageGaps, prRows, worktreeRows } from './lib/model';
+  import { runRows } from './lib/ci';
+  import Overview from './sections/Overview.svelte';
+  import Attention from './sections/Attention.svelte';
+  import Agents from './sections/Agents.svelte';
+  import PullRequests from './sections/PullRequests.svelte';
+  import Ci from './sections/Ci.svelte';
+  import Integration from './sections/Integration.svelte';
+  import Release from './sections/Release.svelte';
+  import Worktrees from './sections/Worktrees.svelte';
+  import Changes from './sections/Changes.svelte';
+  import Diagnostics from './sections/Diagnostics.svelte';
+
+  let { payload }: { payload: Payload } = $props();
+
+  const prs = $derived(prRows(payload));
+  const trees = $derived(worktreeRows(payload));
+  const runs = $derived(runRows(payload.snapshot, payload.analysis.ci));
+  const blocking = $derived(blockers(payload));
+  const gaps = $derived(coverageGaps(payload));
+  const attention = $derived(payload.analysis.attention.filter((a) => a.lane !== 'progressing' && a.lane !== 'deferred'));
+  const releaseGates = $derived(payload.analysis.release?.gates.filter((g) => g.state !== 'passed' && g.state !== 'not_applicable').length ?? 0);
+
+  const nav = $derived([
+    { id: 'overview', label: 'Overview', count: null, alert: false },
+    { id: 'attention', label: 'Attention', count: attention.length, alert: attention.some((a) => a.priority === 'P0') },
+    { id: 'agents', label: 'Agents', count: payload.analysis.agents.length, alert: false },
+    { id: 'pull-requests', label: 'Pull requests', count: payload.snapshot.pull_requests?.length ?? null, alert: false },
+    { id: 'ci', label: 'CI and runners', count: payload.snapshot.active_runs === null ? null : runs.length, alert: runs.some((r) => r.state === 'failed') },
+    { id: 'integration', label: 'Integration', count: payload.analysis.integration.waves.length || null, alert: false },
+    { id: 'release', label: 'Release', count: releaseGates || null, alert: payload.analysis.release?.gates.some((g) => g.state === 'failed' || g.state === 'blocked') ?? false },
+    { id: 'worktrees', label: 'Worktrees', count: payload.snapshot.worktrees?.length ?? null, alert: false },
+    { id: 'changes', label: 'Changes', count: payload.changes?.length ?? null, alert: false },
+    { id: 'evidence', label: 'Evidence', count: gaps.length || null, alert: gaps.length > 0 },
+  ]);
+
+  let current = $state('overview');
+
+  /** Marks the section nearest the top of the viewport in the navigation. */
+  function spy(node: HTMLElement) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) current = entry.target.id;
+      },
+      { rootMargin: '0px 0px -75% 0px' },
+    );
+    for (const section of node.querySelectorAll('section[id]')) observer.observe(section);
+    return () => observer.disconnect();
+  }
+
+  const modes: { mode: ThemeMode; label: string; icon: typeof Sun }[] = [
+    { mode: 'system', label: 'System theme', icon: Monitor },
+    { mode: 'light', label: 'Light theme', icon: Sun },
+    { mode: 'dark', label: 'Dark theme', icon: Moon },
+  ];
 </script>
-<main class="mx-auto min-h-screen max-w-screen-2xl bg-slate-50 p-4 text-slate-900 sm:p-8 dark:bg-slate-950 dark:text-slate-100">
- <header><p class="text-xs font-semibold uppercase tracking-widest text-slate-500">Point-in-time snapshot</p><h1 class="mt-2 text-3xl font-bold">{s.repository?.nameWithOwner??'Unknown repository'} · Engineering status</h1><p class="mt-2 break-all text-sm">{s.timestamp??'Unknown'} · {s.hostname??'Unknown'} · {s.default_sha??'Unknown'}</p></header>
- <div class="my-6 grid grid-cols-2 gap-3 md:grid-cols-4">{#each [['Open PRs',s.open_prs],['Worktrees',s.worktrees],['Active workflows',runs],['Runners',s.runners]] as metric}<div class="rounded-xl border border-slate-300 p-4 dark:border-slate-700"><p class="text-sm">{metric[0]}</p><p class="text-2xl font-semibold">{metric[1]?.length??'Unknown'}</p></div>{/each}</div>
- {#each a.sections as section}<section class="my-5"><h2 class="text-lg font-semibold">{section.title}</h2>{#each section.findings as f}<article class="my-2 rounded-lg border border-slate-300 p-3 dark:border-slate-700"><p class="text-xs font-semibold uppercase">{f.confidence}</p><p class="my-1 whitespace-pre-wrap">{f.text}</p><details><summary class="cursor-pointer text-sm">Evidence</summary><ul class="list-disc pl-5">{#each f.evidence as e}<li class="break-all">{e}</li>{/each}</ul></details></article>{/each}</section>{/each}
- {#each tables as t}<Table title={t[0]} rows={t[1]} columns={t[2]}/>{/each}
- {#if data.previous}<section><h2 class="text-lg font-semibold">Changes since previous snapshot</h2>{#each [['open_prs','number'],['worktrees','path'],['active_runs','id']] as pair}<p>{pair[0]}: {s[pair[0]]==null||data.previous[pair[0]]==null?'Comparison unavailable':JSON.stringify({added:s[pair[0]].filter(x=>!data.previous[pair[0]].some(y=>y[pair[1]]===x[pair[1]])).map(x=>x[pair[1]]),removed:data.previous[pair[0]].filter(x=>!s[pair[0]].some(y=>y[pair[1]]===x[pair[1]])).map(x=>x[pair[1]])})}</p>{/each}</section>{/if}
- <section class="my-6"><h2 class="text-lg font-semibold">Coverage and collection errors</h2><pre class="whitespace-pre-wrap break-all text-xs">{JSON.stringify({states:s.run_state_coverage,errors:s.errors},null,2)}</pre><details><summary>Full collected evidence</summary><pre class="whitespace-pre-wrap break-all text-xs">{JSON.stringify(s,null,2)}</pre></details></section>
-</main>
+
+<a href="#attention" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-2">Skip to attention queue</a>
+
+<div class="lg:grid lg:grid-cols-[11.5rem_minmax(0,1fr)]">
+  <nav aria-label="Report sections" class="sticky top-0 z-30 border-b border-rule bg-rail lg:h-screen lg:border-r lg:border-b-0">
+    <div class="flex items-center justify-between gap-2 px-3 pt-2 lg:block lg:pt-4">
+      <p class="truncate font-bold" title={payload.snapshot.repository?.name_with_owner}>
+        <span class="display text-[17px]">{payload.snapshot.repository?.name_with_owner.split('/').at(-1) ?? 'Unverified repository'}</span>
+      </p>
+      <div class="flex gap-0.5 lg:mt-2" role="group" aria-label="Colour theme">
+        {#each modes as { mode, label, icon: ModeIcon } (mode)}
+          <button type="button" class={['rounded p-1', theme.mode === mode ? 'bg-fg text-ground' : 'text-muted hover:text-fg']} aria-pressed={theme.mode === mode} aria-label={label} title={label} onclick={() => theme.set(mode)}>
+            <ModeIcon size={14} aria-hidden="true" />
+          </button>
+        {/each}
+      </div>
+    </div>
+    <ul class="flex gap-0.5 overflow-x-auto px-2 py-2 lg:mt-2 lg:block">
+      {#each nav as item (item.id)}
+        <li class="shrink-0">
+          <a href={`#${item.id}`} aria-current={current === item.id ? 'location' : undefined} class={['flex items-baseline justify-between gap-2 rounded px-2 py-1 whitespace-nowrap', current === item.id ? 'bg-surface font-bold' : 'hover:bg-surface/60']}>
+            {item.label}
+            {#if item.count !== null}
+              <span class={['display text-[13px]', item.alert ? 'text-fail' : 'text-muted']}>{item.count}</span>
+            {/if}
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </nav>
+
+  <main class="min-w-0 px-4 pb-24 sm:px-6 xl:px-8" {@attach spy}>
+    <Overview {payload} {prs} {runs} {blocking} {gaps} />
+    <Attention {payload} />
+    <Agents {payload} />
+    <PullRequests {payload} rows={prs} />
+    <Ci {payload} {runs} />
+    <Integration {payload} rows={prs} />
+    <Release {payload} />
+    <Worktrees {payload} rows={trees} />
+    <Changes {payload} />
+    <Diagnostics {payload} />
+  </main>
+</div>

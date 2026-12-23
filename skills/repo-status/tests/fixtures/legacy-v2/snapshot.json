@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "timestamp": "2026-12-23T09:30:00+00:00",
+ "hostname": "build-host",
+ "repository": {
+  "nameWithOwner": "acme/ledger-platform",
+  "url": "https://github.com/acme/ledger-platform",
+  "defaultBranchRef": {
+   "name": "main"
+  }
+ },
+ "default_sha": "b28b7af69320201d1cf206ebf28373980add1451",
+ "worktrees": [
+  {
+   "path": "/work/ledger",
+   "HEAD": "b28b7af69320201d1cf206ebf28373980add1451",
+   "branch": "refs/heads/main",
+   "dirty": false,
+   "last_commit": "2026-12-23T08:30:00+00:00",
+   "ahead_behind_default": [
+    0,
+    0
+   ],
+   "ahead_behind_remote": [
+    3,
+    0
+   ]
+  }
+ ],
+ "remote_heads": {
+  "main": "b28b7af69320201d1cf206ebf28373980add1451"
+ },
+ "local_refs": "main\tb28b7af69320201d1cf206ebf28373980add1451\t2026-12-23T08:30:00+00:00\torigin/main\n",
+ "local_tags": "",
+ "remote_tags": "",
+ "open_prs": [
+  {
+   "number": 5,
+   "title": "Older format pull request",
+   "url": "https://github.com/acme/ledger-platform/pull/5",
+   "branch": "feat/old",
+   "head_sha": "6e1e3ac34229d40061322196560959a0e3f99b0e",
+   "base": "main",
+   "draft": false,
+   "mergeable": true,
+   "mergeable_state": "clean",
+   "changed_files": [
+    "a.rs"
+   ],
+   "checks": [],
+   "reviews": []
+  }
+ ],
+ "active_runs": [],
+ "recent_runs": [],
+ "runners": [],
+ "latest_releases": [],
+ "deployments": [],
+ "errors": []
+}

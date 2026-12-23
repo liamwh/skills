@@ -1,0 +1,964 @@
+{
+ "schema_version": 3,
+ "summary": {
+  "headline": "Settlement rounding is the bottleneck: one intervention with marten and one merge unblock five pull requests.",
+  "next_action_id": "rounding",
+  "next_action_rationale": "it is burning runner time now"
+ },
+ "agents": [
+  {
+   "id": "a-kestrel",
+   "name": "kestrel",
+   "kind": "omp",
+   "task": "Money type and journal migration",
+   "prs": [
+    201,
+    202
+   ],
+   "branches": [],
+   "worktrees": [
+    "/work/money"
+   ],
+   "reported": {
+    "state": "working",
+    "text": "Rebasing #202 on #201 and revalidating",
+    "at": "2026-12-23T09:24:00+00:00",
+    "source": "hcom"
+   },
+   "verified": {
+    "state": "active",
+    "text": "Commit on feat/money-type 20 minutes before the snapshot",
+    "at": "2026-12-23T09:10:00+00:00",
+    "evidence": [
+     "git log"
+    ]
+   },
+   "blocker": null,
+   "depends_on_agents": [],
+   "interaction": "leave_alone",
+   "interaction_reason": "Rebasing #202 on #201 and revalidating",
+   "confidence": "reported",
+   "evidence": [
+    "hcom transcript"
+   ]
+  },
+  {
+   "id": "a-marten",
+   "name": "marten",
+   "kind": "omp",
+   "task": "Settlement rounding across journal and warehouse",
+   "prs": [
+    203
+   ],
+   "branches": [],
+   "worktrees": [
+    "/work/settle"
+   ],
+   "reported": {
+    "state": "working",
+    "text": "Pushing fixes without reproducing the failing property test",
+    "at": "2026-12-23T09:24:00+00:00",
+    "source": "hcom"
+   },
+   "verified": {
+    "state": "active",
+    "text": "omp process 4101 in /work/settle",
+    "at": "2026-12-23T09:29:00+00:00",
+    "evidence": [
+     "lsof"
+    ]
+   },
+   "blocker": "Property test fails on three-decimal currencies",
+   "depends_on_agents": [],
+   "interaction": "existing_agent",
+   "interaction_reason": "Pushing fixes without reproducing the failing property test",
+   "confidence": "reported",
+   "evidence": [
+    "hcom transcript"
+   ],
+   "prompt": {
+    "recipient": {
+     "mode": "existing",
+     "agent_id": "a-marten"
+    },
+    "task": "Settlement rounding",
+    "observed_issue": "Property tests fail on #203 for three-decimal currencies and the last push did not reproduce it.",
+    "proposed_solution": "Stop pushing. Reproduce with the failing seed, then round through the Money type from #201.",
+    "validation": [
+     "Property test passes with the recorded seed",
+     "ci / verify green on the new head"
+    ],
+    "expected_outcome": "#203 green, rebased on #201, with the rounding rule written down.",
+    "pr": 203
+   }
+  },
+  {
+   "id": "a-osprey",
+   "name": "osprey",
+   "kind": "omp",
+   "task": "Partner statement export and rate limit",
+   "prs": [
+    204,
+    208
+   ],
+   "branches": [],
+   "worktrees": [],
+   "reported": {
+    "state": "waiting",
+    "text": "Waiting for CI",
+    "at": "2026-12-23T09:24:00+00:00",
+    "source": "hcom"
+   },
+   "verified": {
+    "state": "unknown",
+    "evidence": []
+   },
+   "blocker": null,
+   "depends_on_agents": [],
+   "interaction": "wait",
+   "interaction_reason": "Waiting for CI",
+   "confidence": "reported",
+   "evidence": [
+    "hcom transcript"
+   ]
+  },
+  {
+   "id": "a-lynx",
+   "name": "lynx",
+   "kind": "omp",
+   "task": "Warehouse backfill",
+   "prs": [
+    205
+   ],
+   "branches": [],
+   "worktrees": [],
+   "reported": {
+    "state": "blocked",
+    "text": "Needs a decision on restating closed periods",
+    "at": "2026-12-23T09:24:00+00:00",
+    "source": "hcom"
+   },
+   "verified": {
+    "state": "unknown",
+    "evidence": []
+   },
+   "blocker": "Restate closed periods or add adjusting entries?",
+   "depends_on_agents": [
+    "a-marten"
+   ],
+   "interaction": "decide",
+   "interaction_reason": "Needs a decision on restating closed periods",
+   "confidence": "reported",
+   "evidence": [
+    "hcom transcript"
+   ]
+  },
+  {
+   "id": "a-heron",
+   "name": "heron",
+   "kind": "omp",
+   "task": "Runner image upgrade",
+   "prs": [
+    207
+   ],
+   "branches": [],
+   "worktrees": [],
+   "reported": {
+    "state": "done",
+    "at": "2026-12-23T06:10:00+00:00",
+    "source": "concord"
+   },
+   "verified": {
+    "state": "unknown",
+    "evidence": []
+   },
+   "blocker": null,
+   "depends_on_agents": [],
+   "interaction": "leave_alone",
+   "interaction_reason": "Waiting for review only",
+   "confidence": "reported",
+   "evidence": [
+    "hcom transcript"
+   ]
+  }
+ ],
+ "attention": [
+  {
+   "id": "rounding",
+   "priority": "P0",
+   "title": "Stop marten pushing blind fixes to settlement rounding",
+   "lane": "intervention",
+   "owner": {
+    "kind": "agent",
+    "id": "a-marten"
+   },
+   "refs": {
+    "prs": [
+     203
+    ],
+    "branches": [
+     "feat/settlement-rounding"
+    ],
+    "worktrees": [
+     "/work/settle"
+    ],
+    "runs": [
+     699
+    ]
+   },
+   "reason": "Required check fails on property tests; a superseded run is still occupying a runner.",
+   "consequence": "Three pull requests behind it cannot merge and CI time is wasted.",
+   "blocks": [
+    "integration",
+    "release"
+   ],
+   "action": "Send marten the reproduction-first prompt.",
+   "interaction": "existing_agent",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "prompt": {
+    "recipient": {
+     "mode": "existing",
+     "agent_id": "a-marten"
+    },
+    "task": "Settlement rounding",
+    "observed_issue": "Property tests fail on #203 for three-decimal currencies and the last push did not reproduce it.",
+    "proposed_solution": "Stop pushing. Reproduce with the failing seed, then round through the Money type from #201.",
+    "validation": [
+     "Property test passes with the recorded seed",
+     "ci / verify green on the new head"
+    ],
+    "expected_outcome": "#203 green, rebased on #201, with the rounding rule written down.",
+    "pr": 203
+   }
+  },
+  {
+   "id": "periods",
+   "priority": "P1",
+   "title": "Choose how to correct closed accounting periods",
+   "lane": "decision",
+   "owner": {
+    "kind": "agent",
+    "id": "a-lynx"
+   },
+   "refs": {
+    "prs": [
+     205
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "lynx cannot finish the backfill until you decide.",
+   "consequence": "The backfill misses v2.4.0.",
+   "blocks": [
+    "release"
+   ],
+   "action": "Choose adjusting entries or restatement and tell lynx.",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "id": "review",
+   "priority": "P1",
+   "title": "Review #207 so the runner image can land",
+   "lane": "decision",
+   "owner": {
+    "kind": "human",
+    "name": "you"
+   },
+   "refs": {
+    "prs": [
+     207
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "Only your review is missing.",
+   "consequence": "The third runner stays offline.",
+   "blocks": [],
+   "action": "Review #207.",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "id": "merge",
+   "priority": "P1",
+   "title": "Merge #201 to unblock the journal and settlement work",
+   "lane": "decision",
+   "owner": {
+    "kind": "agent",
+    "id": "a-kestrel"
+   },
+   "refs": {
+    "prs": [
+     201
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "#201 is ready and everything else builds on it.",
+   "consequence": "kestrel and marten keep rebasing on an unmerged base.",
+   "blocks": [
+    "integration"
+   ],
+   "action": "Merge #201.",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "id": "unowned",
+   "priority": "P2",
+   "title": "Give the duplicate webhook fix an owner",
+   "lane": "new_agent",
+   "owner": {
+    "kind": "unknown"
+   },
+   "refs": {
+    "prs": [
+     206
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "No agent or person is recorded against #206.",
+   "consequence": "Nobody will revalidate it after wave 1.",
+   "blocks": [],
+   "action": "Start an agent to own #206 through merge.",
+   "interaction": "new_agent",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "prompt": {
+    "recipient": {
+     "mode": "new"
+    },
+    "task": "Own #206 to merge",
+    "observed_issue": "#206 has no owner.",
+    "proposed_solution": "Rebase after #201 lands and rerun the retry tests.",
+    "validation": [
+     "Retry test passes",
+     "Required checks green"
+    ],
+    "expected_outcome": "#206 merged or a stated blocker.",
+    "pr": 206
+   }
+  },
+  {
+   "id": "ci",
+   "priority": "P2",
+   "title": "Wait for the queued rate-limit run",
+   "lane": "waiting",
+   "owner": {
+    "kind": "agent",
+    "id": "a-osprey"
+   },
+   "refs": {
+    "prs": [
+     208
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": [
+     702
+    ]
+   },
+   "reason": "Both online runners are busy.",
+   "consequence": "None yet.",
+   "blocks": [],
+   "action": "Wait.",
+   "interaction": "wait",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "id": "money",
+   "priority": "P3",
+   "title": "Money type migration is on track",
+   "lane": "progressing",
+   "owner": {
+    "kind": "agent",
+    "id": "a-kestrel"
+   },
+   "refs": {
+    "prs": [
+     202
+    ],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "kestrel is revalidating on the right base.",
+   "consequence": "None.",
+   "blocks": [],
+   "action": "Leave it running.",
+   "interaction": "leave_alone",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "id": "stale",
+   "priority": "P3",
+   "title": "Tidy old agent slots after the release",
+   "lane": "deferred",
+   "owner": {
+    "kind": "unknown"
+   },
+   "refs": {
+    "prs": [],
+    "branches": [],
+    "worktrees": [],
+    "runs": []
+   },
+   "reason": "28 slots, several untouched for days.",
+   "consequence": "Disk pressure only.",
+   "blocks": [],
+   "action": "Review after v2.4.0.",
+   "interaction": "decide",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  }
+ ],
+ "pull_requests": [
+  {
+   "number": 201,
+   "readiness": "ready",
+   "readiness_reason": "Merge now",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "medium",
+   "release": "included",
+   "next_action": "Merge now",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-kestrel"
+  },
+  {
+   "number": 202,
+   "readiness": "awaiting_dependency",
+   "readiness_reason": "Rebase after #201",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [
+    201
+   ],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "Rebase after #201",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-kestrel"
+  },
+  {
+   "number": 203,
+   "readiness": "blocked",
+   "readiness_reason": "Reproduce the property test failure",
+   "required_ci": "failing",
+   "review": "approved",
+   "depends_on": [
+    201
+   ],
+   "integration_risk": "high",
+   "release": "included",
+   "next_action": "Reproduce the property test failure",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-marten",
+   "risk_reason": "Touches rounding used by the journal"
+  },
+  {
+   "number": 204,
+   "readiness": "awaiting_ci",
+   "readiness_reason": "Wait, then request review",
+   "required_ci": "running",
+   "review": "review_required",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "Wait, then request review",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-osprey"
+  },
+  {
+   "number": 205,
+   "readiness": "wip",
+   "readiness_reason": "Decide the correction method",
+   "required_ci": "passing",
+   "review": "review_required",
+   "depends_on": [
+    203
+   ],
+   "integration_risk": "high",
+   "release": "undecided",
+   "next_action": "Decide the correction method",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-lynx"
+  },
+  {
+   "number": 206,
+   "readiness": "unknown",
+   "readiness_reason": "Assign an owner",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "undecided",
+   "next_action": "Assign an owner",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ]
+  },
+  {
+   "number": 207,
+   "readiness": "awaiting_review",
+   "readiness_reason": "Review it",
+   "required_ci": "passing",
+   "review": "review_required",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "Review it",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-heron"
+  },
+  {
+   "number": 208,
+   "readiness": "awaiting_ci",
+   "readiness_reason": "Wait for a runner",
+   "required_ci": "queued",
+   "review": "approved",
+   "depends_on": [
+    204
+   ],
+   "integration_risk": "low",
+   "release": "included",
+   "next_action": "Wait for a runner",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "agent_id": "a-osprey"
+  },
+  {
+   "number": 209,
+   "readiness": "ready",
+   "readiness_reason": "Merge any time",
+   "required_ci": "passing",
+   "review": "approved",
+   "depends_on": [],
+   "integration_risk": "low",
+   "release": "excluded",
+   "next_action": "Merge any time",
+   "confidence": "verified",
+   "evidence": [
+    "snapshot.pull_requests"
+   ],
+   "owner": "lwh"
+  }
+ ],
+ "worktrees": [
+  {
+   "path": "/work/detached-bisect",
+   "disposition": "review_before_removal",
+   "reason": "Detached bisect with no record of its result",
+   "confidence": "inferred",
+   "evidence": []
+  },
+  {
+   "path": "/work/gone",
+   "disposition": "unknown",
+   "reason": "The volume is not mounted",
+   "confidence": "unknown",
+   "evidence": []
+  },
+  {
+   "path": "/work/never-pushed",
+   "disposition": "recovery",
+   "reason": "Only copy of a local spike",
+   "confidence": "verified",
+   "evidence": [
+    "git ls-remote"
+   ]
+  },
+  {
+   "path": "/volumes/fast/agent-slots/slot-1/checkout",
+   "disposition": "safe_to_remove",
+   "reason": "Clean, pushed, merged and confirmed finished by kestrel",
+   "confidence": "verified",
+   "evidence": [
+    "git log",
+    "hcom"
+   ]
+  }
+ ],
+ "limitations": [
+  "One pull request has more than 100 review threads, so its unresolved count is unknown."
+ ],
+ "ci": {
+  "bottlenecks": [
+   {
+    "text": "Both online runners are busy and ceres is offline, so #208 has queued for 14 minutes.",
+    "severity": "medium",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.runners"
+    ]
+   }
+  ],
+  "redundant_runs": [
+   {
+    "run_id": 701,
+    "superseded_by": 699,
+    "reason": "It builds a commit that #203 has replaced.",
+    "consequence": "Only the stale result is lost.",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.active_runs"
+    ]
+   }
+  ],
+  "failures": [
+   {
+    "run_id": 699,
+    "pr": 203,
+    "attribution": "implementation",
+    "summary": "Property test: rounding drifts for three-decimal currencies",
+    "confidence": "verified",
+    "evidence": [
+     "job log"
+    ]
+   }
+  ]
+ },
+ "integration": {
+  "existing_plan": {
+   "source": "hcom thread release-2-4",
+   "summary": "kestrel lands Money, then marten rebases settlement.",
+   "confidence": "reported",
+   "evidence": []
+  },
+  "dependencies": [
+   {
+    "from": 202,
+    "on": 201,
+    "kind": "verified",
+    "reason": "Imports the Money type",
+    "confidence": "verified",
+    "evidence": [
+     "git diff"
+    ]
+   },
+   {
+    "from": 203,
+    "on": 201,
+    "kind": "verified",
+    "reason": "Uses the new rounding API",
+    "confidence": "verified",
+    "evidence": [
+     "git diff"
+    ]
+   },
+   {
+    "from": 203,
+    "on": 202,
+    "kind": "inferred",
+    "reason": "Both rewrite journal rounding",
+    "confidence": "inferred",
+    "evidence": []
+   },
+   {
+    "from": 205,
+    "on": 203,
+    "kind": "declared",
+    "reason": "Backfill needs the final rounding rule",
+    "confidence": "inferred",
+    "evidence": []
+   },
+   {
+    "from": 208,
+    "on": 204,
+    "kind": "verified",
+    "reason": "Stacked on the export endpoint",
+    "confidence": "verified",
+    "evidence": [
+     "git diff"
+    ]
+   }
+  ],
+  "waves": [
+   {
+    "wave": 1,
+    "prs": [
+     201,
+     204,
+     209
+    ],
+    "prerequisites": [],
+    "revalidation": [],
+    "rationale": "Independent foundations",
+    "deviates_from_plan": false
+   },
+   {
+    "wave": 2,
+    "prs": [
+     202,
+     208,
+     206,
+     207
+    ],
+    "prerequisites": [
+     "Wave 1 merged"
+    ],
+    "revalidation": [
+     "Rerun journal tests on main"
+    ],
+    "rationale": "Build on Money and the export",
+    "deviates_from_plan": false
+   },
+   {
+    "wave": 3,
+    "prs": [
+     203
+    ],
+    "prerequisites": [
+     "#202 merged"
+    ],
+    "revalidation": [
+     "Property tests with the recorded seed"
+    ],
+    "rationale": "Settlement after the journal, not beside it",
+    "deviates_from_plan": true
+   },
+   {
+    "wave": 4,
+    "prs": [
+     205
+    ],
+    "prerequisites": [
+     "Correction method decided"
+    ],
+    "revalidation": [
+     "Backfill rehearsal"
+    ],
+    "rationale": "Depends on the final rounding rule",
+    "deviates_from_plan": false
+   }
+  ],
+  "semantic_conflicts": [
+   {
+    "prs": [
+     202,
+     203
+    ],
+    "text": "Both define when to round: at write time and at settlement time.",
+    "confidence": "inferred",
+    "evidence": []
+   }
+  ]
+ },
+ "release": {
+  "scope": "planned",
+  "latest_published": {
+   "version": "v2.3.0"
+  },
+  "latest_deployed": {
+   "version": "v2.3.0",
+   "environment": "production",
+   "at": "2026-12-21T07:30:00+00:00",
+   "state": "verified",
+   "note": "Reconciliation matched after deploy.",
+   "confidence": "verified",
+   "evidence": [
+    "deployment 1",
+    "reconciliation report"
+   ]
+  },
+  "intended": {
+   "version": "v2.4.0",
+   "note": "Money type, journal and settlement"
+  },
+  "tag_checks": [
+   {
+    "tag": "v2.4.0",
+    "state": "missing",
+    "text": "Not created yet. Create it on the final merge commit.",
+    "confidence": "verified",
+    "evidence": [
+     "git ls-remote --tags origin"
+    ]
+   }
+  ],
+  "progression": [
+   {
+    "stage": "merged",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "version_bumped",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "tagged",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "built",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "published",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "deployed",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   },
+   {
+    "stage": "verified",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   }
+  ],
+  "gates": [
+   {
+    "id": "settlement",
+    "label": "Settlement property tests pass",
+    "stage": "merge",
+    "state": "failed",
+    "owner": "marten",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "id": "periods",
+    "label": "Closed-period correction decided",
+    "stage": "merge",
+    "state": "blocked",
+    "owner": "you",
+    "confidence": "verified",
+    "evidence": [
+     "snapshot.pull_requests"
+    ]
+   },
+   {
+    "id": "rehearsal",
+    "label": "Migration rehearsal on production copy",
+    "stage": "deploy",
+    "state": "pending",
+    "confidence": "unknown",
+    "evidence": []
+   }
+  ],
+  "included_prs": [
+   201,
+   202,
+   203,
+   204,
+   206,
+   207,
+   208
+  ],
+  "excluded_prs": [
+   {
+    "number": 209,
+    "reason": "Docs only"
+   }
+  ],
+  "risks": [
+   {
+    "kind": "migration",
+    "severity": "high",
+    "text": "Journal rows gain a currency scale column.",
+    "confidence": "verified",
+    "evidence": [
+     "crates/journal/migrations"
+    ]
+   },
+   {
+    "kind": "compatibility",
+    "severity": "medium",
+    "text": "Partner statements change rounding on new periods.",
+    "confidence": "inferred",
+    "evidence": []
+   }
+  ],
+  "post_merge_validation": [
+   "Reconcile the previous day end to end"
+  ],
+  "sequence": [
+   {
+    "step": "Merge wave 1"
+   },
+   {
+    "step": "Merge wave 2"
+   },
+   {
+    "step": "Merge settlement"
+   },
+   {
+    "step": "Tag, publish, deploy, verify"
+   }
+  ]
+ },
+ "findings": [
+  {
+   "title": "Cost",
+   "text": "Superseded runs took 11 runner minutes today.",
+   "confidence": "inferred",
+   "evidence": []
+  }
+ ]
+}
